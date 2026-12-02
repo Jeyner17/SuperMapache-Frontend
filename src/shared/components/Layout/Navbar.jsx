@@ -1,11 +1,13 @@
 import { useAuth } from '../../hooks/useAuth';
 import { useTheme } from '../../hooks/useTheme';
+import { useConfiguracion } from '../../hooks/useConfiguracion';
 import { Menu, Sun, Moon, LogOut } from 'lucide-react';
 import CampanaAlertas from '../../../modules/alertas/components/CampanaAlertas';
 
 const Navbar = ({ onToggleSidebar }) => {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const { config, logoSrc } = useConfiguracion();
 
   return (
     <header className="h-16 bg-white dark:bg-dark-card border-b border-gray-200 dark:border-dark-border fixed top-0 right-0 left-0 lg:left-64 z-30">
@@ -22,13 +24,11 @@ const Navbar = ({ onToggleSidebar }) => {
 
           {/* Logo y título - Solo en móvil */}
           <div className="flex items-center gap-3 lg:hidden">
-            <div className="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">
-              SM
-            </div>
+            <img src={logoSrc} alt={config.nombreNegocio} className="w-10 h-10 object-contain rounded-lg" />
             {/* Ocultar texto en móvil pequeño, mostrar en tablet */}
             <div className="hidden sm:block">
               <h1 className="font-bold text-gray-800 dark:text-white text-lg">
-                SuperMapache
+                {config.nombreNegocio}
               </h1>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 Sistema de Gestión

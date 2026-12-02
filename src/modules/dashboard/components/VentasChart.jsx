@@ -3,6 +3,7 @@ import {
   Tooltip, ResponsiveContainer
 } from 'recharts';
 import Card from '../../../shared/components/UI/Card';
+import { useConfiguracion } from '../../../shared/hooks/useConfiguracion';
 import { formatCurrency } from '../../../shared/utils/formatters';
 
 const CustomTooltip = ({ active, payload, label }) => {
@@ -17,7 +18,9 @@ const CustomTooltip = ({ active, payload, label }) => {
   );
 };
 
-const VentasChart = ({ datos, loading }) => (
+const VentasChart = ({ datos, loading }) => {
+  const { palettes } = useConfiguracion();
+  return (
   <Card className="p-5 lg:col-span-2">
     <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">
       Ventas — Últimos 7 días
@@ -35,11 +38,12 @@ const VentasChart = ({ datos, loading }) => (
           <XAxis dataKey="dia" tick={{ fontSize: 11 }} />
           <YAxis tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} tick={{ fontSize: 11 }} />
           <Tooltip content={<CustomTooltip />} />
-          <Bar dataKey="total" fill="#6366f1" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="total" fill={palettes.secondary[500]} radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     )}
   </Card>
-);
+  );
+};
 
 export default VentasChart;

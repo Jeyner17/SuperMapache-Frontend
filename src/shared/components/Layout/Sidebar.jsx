@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
-import { useTheme } from '../../hooks/useTheme';
 import { useAuth } from '../../hooks/useAuth';
+import { useConfiguracion } from '../../hooks/useConfiguracion';
 import {
   LayoutDashboard,
   Package,
@@ -18,6 +18,7 @@ import {
   Tag,
   Users,
   Zap,
+  Settings,
   X
 } from 'lucide-react';
 
@@ -31,27 +32,28 @@ const ALL   = [ADMIN, SUPERVISOR, CAJERO, EMPLEADO];
 const STAFF = [ADMIN, SUPERVISOR];                    // gestión interna
 
 const menuItems = [
-  { path: '/dashboard',    icon: LayoutDashboard, label: 'Dashboard',       color: 'text-blue-500',   roles: ALL },
-  { path: '/categorias',   icon: Tag,             label: 'Categorías',      color: 'text-green-500',  roles: STAFF },
-  { path: '/productos',    icon: Package,         label: 'Productos',       color: 'text-orange-500', roles: ALL },
-  { path: '/inventario',   icon: Warehouse,       label: 'Inventario',      color: 'text-cyan-500',   roles: [ADMIN, SUPERVISOR, EMPLEADO] },
-  { path: '/proveedores',  icon: Truck,           label: 'Proveedores',     color: 'text-indigo-500', roles: STAFF },
-  { path: '/empleados',    icon: Users,           label: 'Empleados',       color: 'text-violet-500', roles: STAFF },
-  { path: '/compras',      icon: ShoppingBag,     label: 'Compras',         color: 'text-pink-500',   roles: STAFF },
-  { path: '/escaneo',      icon: Scan,            label: 'Escáner',         color: 'text-teal-500',   roles: ALL },
-  { path: '/pos',          icon: Store,           label: 'Punto de Venta',  color: 'text-emerald-500',roles: [ADMIN, SUPERVISOR, CAJERO] },
-  { path: '/caja-simple',  icon: Zap,             label: 'Caja Rápida',     color: 'text-lime-500',   roles: [ADMIN, SUPERVISOR, CAJERO] },
-  { path: '/caja',         icon: Wallet,          label: 'Caja',            color: 'text-yellow-500', roles: [ADMIN, SUPERVISOR, CAJERO] },
-  { path: '/creditos',     icon: CreditCard,      label: 'Créditos',        color: 'text-red-500',    roles: [ADMIN, SUPERVISOR, CAJERO] },
-  { path: '/gastos',       icon: Receipt,         label: 'Gastos',          color: 'text-amber-500',  roles: STAFF },
-  { path: '/alertas',      icon: Bell,            label: 'Alertas',         color: 'text-rose-500',   roles: ALL },
-  { path: '/auditoria',    icon: FileText,        label: 'Auditoría',       color: 'text-slate-500',  roles: STAFF },
-  { path: '/reportes',     icon: BarChart3,       label: 'Reportes',        color: 'text-teal-500',   roles: STAFF },
+  { path: '/dashboard',    icon: LayoutDashboard, label: 'Dashboard',       roles: ALL },
+  { path: '/categorias',   icon: Tag,             label: 'Categorías',      roles: STAFF },
+  { path: '/productos',    icon: Package,         label: 'Productos',       roles: ALL },
+  { path: '/inventario',   icon: Warehouse,       label: 'Inventario',      roles: [ADMIN, SUPERVISOR, EMPLEADO] },
+  { path: '/proveedores',  icon: Truck,           label: 'Proveedores',     roles: STAFF },
+  { path: '/empleados',    icon: Users,           label: 'Empleados',       roles: STAFF },
+  { path: '/compras',      icon: ShoppingBag,     label: 'Compras',         roles: STAFF },
+  { path: '/escaneo',      icon: Scan,            label: 'Escáner',         roles: ALL },
+  { path: '/pos',          icon: Store,           label: 'Punto de Venta',  roles: [ADMIN, SUPERVISOR, CAJERO] },
+  { path: '/caja-simple',  icon: Zap,             label: 'Caja Rápida',     roles: [ADMIN, SUPERVISOR, CAJERO] },
+  { path: '/caja',         icon: Wallet,          label: 'Caja',            roles: [ADMIN, SUPERVISOR, CAJERO] },
+  { path: '/creditos',     icon: CreditCard,      label: 'Créditos',        roles: [ADMIN, SUPERVISOR, CAJERO] },
+  { path: '/gastos',       icon: Receipt,         label: 'Gastos',          roles: STAFF },
+  { path: '/alertas',      icon: Bell,            label: 'Alertas',         roles: ALL },
+  { path: '/auditoria',    icon: FileText,        label: 'Auditoría',       roles: STAFF },
+  { path: '/reportes',     icon: BarChart3,       label: 'Reportes',        roles: STAFF },
+  { path: '/configuracion', icon: Settings,        label: 'Configuración',   roles: [ADMIN] },
 ];
 
 const Sidebar = ({ isOpen, onToggle }) => {
-  const { theme } = useTheme();
   const { user }  = useAuth();
+  const { config, logoSrc } = useConfiguracion();
 
   const rol = user?.rol || '';
   const itemsVisibles = menuItems.filter(item => item.roles.includes(rol));
@@ -82,13 +84,15 @@ const Sidebar = ({ isOpen, onToggle }) => {
         <div className="flex flex-col h-full">
           {/* Header */}
           <div className="h-16 flex items-center justify-between px-4 border-b border-gray-200 dark:border-dark-border">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
-                SM
-              </div>
+            <div className="flex items-center gap-3 min-w-0">
+              <img
+                src={logoSrc}
+                alt={config.nombreNegocio}
+                className="w-10 h-10 object-contain rounded-lg flex-shrink-0"
+              />
               <div className="overflow-hidden">
-                <h1 className="font-bold text-gray-800 dark:text-white whitespace-nowrap">
-                  Mapache
+                <h1 className="font-bold text-gray-800 dark:text-white whitespace-nowrap truncate" title={config.nombreNegocio}>
+                  {config.nombreNegocio}
                 </h1>
               </div>
             </div>
@@ -123,7 +127,7 @@ const Sidebar = ({ isOpen, onToggle }) => {
                     <>
                       <item.icon
                         size={20}
-                        className={`flex-shrink-0 ${isActive ? 'text-white' : item.color}`}
+                        className={`flex-shrink-0 ${isActive ? 'text-white' : 'text-primary-500 dark:text-primary-400'}`}
                       />
                       <span className="whitespace-nowrap overflow-hidden text-ellipsis">
                         {item.label}

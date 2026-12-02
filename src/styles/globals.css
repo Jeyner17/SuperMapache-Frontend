@@ -10,6 +10,28 @@
   --color-warning: #f59e0b;
   --color-danger: #ef4444;
   --color-info: #3b82f6;
+
+  /* Colores de marca predeterminados (RGB). Configuración los reemplaza en tiempo de ejecución. */
+  --color-primary-50: 250 245 255;
+  --color-primary-100: 243 232 255;
+  --color-primary-200: 233 213 255;
+  --color-primary-300: 216 180 254;
+  --color-primary-400: 192 132 252;
+  --color-primary-500: 168 85 247;
+  --color-primary-600: 147 51 234;
+  --color-primary-700: 126 34 206;
+  --color-primary-800: 129 45 198;
+  --color-primary-900: 120 51 174;
+  --color-secondary-50: 238 242 255;
+  --color-secondary-100: 224 231 255;
+  --color-secondary-200: 199 210 254;
+  --color-secondary-300: 165 180 252;
+  --color-secondary-400: 129 140 248;
+  --color-secondary-500: 99 102 241;
+  --color-secondary-600: 79 70 229;
+  --color-secondary-700: 67 56 202;
+  --color-secondary-800: 55 48 163;
+  --color-secondary-900: 49 46 129;
 }
 
 * {

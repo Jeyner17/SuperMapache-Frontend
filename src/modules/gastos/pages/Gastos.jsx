@@ -7,6 +7,8 @@ import Loading from '../../../shared/components/UI/Loading';
 import FormularioGasto from '../components/FormularioGasto';
 import { useNotification } from '../../../shared/hooks/useNotification';
 import { useAuth } from '../../../shared/hooks/useAuth';
+import { useConfiguracion } from '../../../shared/hooks/useConfiguracion';
+import { loadLogoForPdf, drawPdfLogo } from '../../../shared/utils/branding';
 import gastoService from '../services/gasto.service';
 import cajaService from '../../caja/services/caja.service';
 import { formatCurrency, formatDate } from '../../../shared/utils/formatters';
@@ -30,6 +32,7 @@ const inputCls = 'w-full px-3 py-2.5 border border-gray-300 dark:border-dark-bor
 
 const Gastos = () => {
   const { showSuccess, showError } = useNotification();
+  const { config, logoSrc } = useConfiguracion();
   const { user, hasPermission } = useAuth();
 
   const [loading,      setLoading]      = useState(true);
@@ -175,13 +178,15 @@ const Gastos = () => {
       const todos = res.data?.data ?? res.data ?? [];
 
       const doc = new jsPDF({ orientation: 'portrait', format: 'a4' });
+      const logo = await loadLogoForPdf(logoSrc);
+      drawPdfLogo(doc, logo, 196 - 35, 8, 35, 22);
       const fechaGen = new Date().toLocaleDateString('es-EC', { day: '2-digit', month: 'long', year: 'numeric' });
 
       // Título
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(17);
       doc.setTextColor(30, 58, 95);
-      doc.text('SuperMapache', 14, 20);
+      doc.text(config.nombreNegocio, 14, 20);
 
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(11);
@@ -190,6 +195,7 @@ const Gastos = () => {
 
       // Meta
       const metaParts = [];
+      if (config.ruc)               metaParts.push(`RUC: ${config.ruc}`);
       if (fechaDesde && fechaHasta) metaParts.push(`Período: ${fechaDesde} — ${fechaHasta}`);
       else if (fechaDesde)          metaParts.push(`Desde: ${fechaDesde}`);
       else if (fechaHasta)          metaParts.push(`Hasta: ${fechaHasta}`);
@@ -252,7 +258,7 @@ const Gastos = () => {
         doc.setFontSize(7);
         doc.setTextColor(209, 213, 219);
         doc.text(
-          `Página ${i} de ${totalPaginas}   ·   SuperMapache`,
+          `Página ${i} de ${totalPaginas}   ·   ${config.nombreNegocio}`,
           14,
           doc.internal.pageSize.height - 8
         );

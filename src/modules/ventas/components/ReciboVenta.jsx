@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import Button from '../../../shared/components/UI/Button';
 import Badge from '../../../shared/components/UI/Badge';
 import { formatCurrency, formatDateTime } from '../../../shared/utils/formatters';
+import { useConfiguracion } from '../../../shared/hooks/useConfiguracion';
 import { Printer, ShoppingCart, CheckCircle } from 'lucide-react';
 
 const METODO_LABELS = {
@@ -13,10 +14,8 @@ const METODO_LABELS = {
 };
 
 const ReciboVenta = ({ venta, onNuevaVenta, sinAcciones = false }) => {
-  const datosEmpresa = {
-    nombre: 'SuperMapache',
-  };
-  const mensajeHeader = '¡Bienvenido a SuperMapache!';
+  const { config: datosEmpresa, logoSrc } = useConfiguracion();
+  const mensajeHeader = `¡Bienvenido a ${datosEmpresa.nombreNegocio}!`;
   const mensajeFooter = 'Gracias por su compra. ¡Vuelva pronto!';
 
   // CSS de impresión: oculta todo excepto el clon del ticket que se pega directo en <body>
@@ -110,8 +109,9 @@ const ReciboVenta = ({ venta, onNuevaVenta, sinAcciones = false }) => {
       >
         {/* Cabecera empresa */}
         <div className="text-center mb-4 pb-3 border-b border-gray-200 dark:border-dark-border">
+          <img src={logoSrc} alt="" className="h-14 max-w-[60%] mx-auto mb-2 object-contain" />
           <p className="font-bold text-base text-gray-900 dark:text-white">
-            {datosEmpresa.nombre || 'Supermercado'}
+            {datosEmpresa.nombreNegocio}
           </p>
           {datosEmpresa.ruc && (
             <p className="text-xs text-gray-600 dark:text-gray-400">RUC: {datosEmpresa.ruc}</p>
@@ -236,8 +236,8 @@ const ReciboVenta = ({ venta, onNuevaVenta, sinAcciones = false }) => {
         {/* Pie */}
         <div className="mt-4 pt-3 border-t border-gray-200 dark:border-dark-border text-center">
           <p className="text-xs text-gray-500 dark:text-gray-400">{mensajeFooter}</p>
-          {datosEmpresa.sitio_web && (
-            <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{datosEmpresa.sitio_web}</p>
+          {datosEmpresa.correo && (
+            <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{datosEmpresa.correo}</p>
           )}
           <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
             Conserve este recibo como comprobante

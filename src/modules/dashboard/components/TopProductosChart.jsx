@@ -1,10 +1,14 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import Card from '../../../shared/components/UI/Card';
+import { useConfiguracion } from '../../../shared/hooks/useConfiguracion';
 import { formatCurrency } from '../../../shared/utils/formatters';
 
-const COLORS = ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#3b82f6', '#8b5cf6'];
+// El primer color sigue al color secundario de la marca
+const OTROS_COLORES = ['#10b981', '#f59e0b', '#ef4444', '#3b82f6', '#8b5cf6'];
 
-const TopProductosChart = ({ datos, loading }) => (
+const TopProductosChart = ({ datos, loading }) => {
+  const { palettes } = useConfiguracion();
+  return (
   <Card className="p-5">
     <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">
       Top Productos Hoy
@@ -40,13 +44,14 @@ const TopProductosChart = ({ datos, loading }) => (
           />
           <Bar dataKey="unidades" radius={[0, 4, 4, 0]} label={{ position: 'right', fontSize: 11, formatter: (v) => `${v} uds` }}>
             {datos.map((_, i) => (
-              <Cell key={i} fill={COLORS[i % COLORS.length]} />
+              <Cell key={i} fill={[palettes.secondary[500], ...OTROS_COLORES][i % (OTROS_COLORES.length + 1)]} />
             ))}
           </Bar>
         </BarChart>
       </ResponsiveContainer>
     )}
   </Card>
-);
+  );
+};
 
 export default TopProductosChart;

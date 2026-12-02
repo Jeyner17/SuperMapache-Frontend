@@ -6,13 +6,14 @@ import { useTheme } from '../../../shared/hooks/useTheme';
 import Button from '../../../shared/components/UI/Button';
 import Input from '../../../shared/components/UI/Input';
 import { User, Lock, Moon, Sun, Eye, EyeOff } from 'lucide-react';
-import logo from '../../../assets/images/logo_supermapache.png';
+import { useConfiguracion } from '../../../shared/hooks/useConfiguracion';
 
 const Login = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
   const { showSuccess, showError } = useNotification();
   const { theme, toggleTheme } = useTheme();
+  const { config, logoSrc } = useConfiguracion();
 
   const [formData, setFormData] = useState({
     username: '',
@@ -102,13 +103,13 @@ const Login = () => {
         <div className="text-center mb-8 animate-fade-in">
           <div className="flex items-center justify-center mb-4">
             <img
-              src={logo}
-              alt="SuperMercado Mapache"
+              src={logoSrc}
+              alt={config.nombreNegocio}
               className="h-40 w-auto object-contain drop-shadow-lg"
             />
           </div>
           <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">
-            SuperMapache
+            {config.nombreNegocio}
           </h1>
           <p className="text-gray-600 dark:text-gray-400">
             Sistema de Gestión Integral
@@ -186,7 +187,7 @@ const Login = () => {
         {/* Footer */}
         <div className="text-center mt-6">
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            © 2026 SuperMercado Mapache. Todos los derechos reservados.
+            © {new Date().getFullYear()} {config.nombreNegocio}. Todos los derechos reservados.
           </p>
         </div>
       </div>

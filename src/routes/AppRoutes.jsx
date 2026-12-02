@@ -22,6 +22,7 @@ import Auditoria  from '../modules/auditoria/pages/Auditoria';
 import Reportes   from '../modules/reportes/pages/Reportes';
 import Empleados  from '../modules/empleados/pages/Empleados';
 import CajaSimple from '../modules/caja-simple/pages/CajaSimple';
+import Configuracion from '../modules/configuracion/pages/Configuracion';
 
 // Components
 import Loading from '../shared/components/UI/Loading';
@@ -79,6 +80,14 @@ const AppRoutes = () => {
           <Route path="alertas"   element={<Alertas />} />
           <Route path="auditoria" element={<Auditoria />} />
           <Route path="reportes" element={<Reportes />} />
+          <Route
+            path="configuracion"
+            element={
+              <ProtectedRoute roles={['administrador']}>
+                <Configuracion />
+              </ProtectedRoute>
+            }
+          />
           <Route path="*" element={<NotFound />} />
         </Route>
 

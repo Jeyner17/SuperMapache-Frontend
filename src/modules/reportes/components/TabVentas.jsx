@@ -7,10 +7,12 @@ import {
 import Card from '../../../shared/components/UI/Card';
 import Button from '../../../shared/components/UI/Button';
 import { useAuth } from '../../../shared/hooks/useAuth';
+import { useConfiguracion } from '../../../shared/hooks/useConfiguracion';
 import reporteService from '../services/reporte.service';
 import { formatCurrency } from '../../../shared/utils/formatters';
 
-const COLORS = ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#3b82f6', '#8b5cf6', '#ec4899', '#14b8a6'];
+// El primer color sigue al color secundario de la marca
+const OTROS_COLORES = ['#10b981', '#f59e0b', '#ef4444', '#3b82f6', '#8b5cf6', '#ec4899', '#14b8a6'];
 
 const Spinner = () => (
   <div className="h-52 flex items-center justify-center">
@@ -20,6 +22,8 @@ const Spinner = () => (
 
 const TabVentas = ({ desde, hasta, agrupacion, onExportar, exporting }) => {
   const { user } = useAuth();
+  const { palettes } = useConfiguracion();
+  const COLORS = [palettes.secondary[500], ...OTROS_COLORES];
   const isAdmin = user?.rol === 'admin';
 
   const [loading, setLoading] = useState(false);
@@ -73,7 +77,7 @@ const TabVentas = ({ desde, hasta, agrupacion, onExportar, exporting }) => {
               <XAxis dataKey="fecha" tick={{ fontSize: 11 }} />
               <YAxis tickFormatter={(v) => v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : `$${v.toFixed(0)}`} tick={{ fontSize: 11 }} />
               <Tooltip formatter={(v) => [formatCurrency(v), 'Ventas']} />
-              <Line type="monotone" dataKey="total" stroke="#6366f1" strokeWidth={2} dot={{ r: 3 }} />
+              <Line type="monotone" dataKey="total" stroke={palettes.secondary[500]} strokeWidth={2} dot={{ r: 3 }} />
             </LineChart>
           </ResponsiveContainer>
         )}

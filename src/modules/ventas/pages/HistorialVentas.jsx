@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNotification } from '../../../shared/hooks/useNotification';
+import { useConfiguracion } from '../../../shared/hooks/useConfiguracion';
+import { loadLogoForPdf, drawPdfLogo } from '../../../shared/utils/branding';
 import ventaService from '../services/venta.service';
 import Card from '../../../shared/components/UI/Card';
 import Button from '../../../shared/components/UI/Button';
@@ -45,6 +47,7 @@ const LIMIT = 15;
 // ── Componente principal ───────────────────────────────────────────────────────
 const HistorialVentas = () => {
   const { showError } = useNotification();
+  const { config, logoSrc } = useConfiguracion();
 
   // estado
   const [ventas, setVentas] = useState([]);
@@ -154,7 +157,7 @@ const HistorialVentas = () => {
 
       const { default: ExcelJS } = await import('exceljs');
       const wb = new ExcelJS.Workbook();
-      wb.creator = 'SuperMapache';
+      wb.creator = config.nombreNegocio;
       const ws = wb.addWorksheet('Ventas', { views: [{ showGridLines: false }] });
 
       // Anchos de columna
@@ -170,7 +173,7 @@ const HistorialVentas = () => {
       // ── Fila 1: Título ─────────────────────────────────────────────────────
       ws.mergeCells('A1:F1');
       const tituloCell = ws.getCell('A1');
-      tituloCell.value = 'Historial de Ventas';
+      tituloCell.value = `${config.nombreNegocio} · Historial de Ventas`;
       tituloCell.font  = { name: 'Calibri', size: 16, bold: true, color: { argb: 'FF1E293B' } };
       tituloCell.fill  = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
       tituloCell.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
@@ -270,11 +273,25 @@ const HistorialVentas = () => {
       doc.setFillColor(15, 23, 42);
       doc.rect(0, 0, PW, 22, 'F');
 
-      // Título
+      // Logo sobre fondo blanco para que se vea en la banda oscura
+      const logo = await loadLogoForPdf(logoSrc);
+      let tituloX = 12;
+      if (logo) {
+        doc.setFillColor(255, 255, 255);
+        doc.roundedRect(10, 3, 24, 16, 2, 2, 'F');
+        drawPdfLogo(doc, logo, 11, 4, 22, 14);
+        tituloX = 38;
+      }
+
+      // Negocio y título
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(148, 163, 184);
+      doc.text(config.ruc ? `${config.nombreNegocio}  ·  RUC ${config.ruc}` : config.nombreNegocio, tituloX, 9);
       doc.setFontSize(13);
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(255, 255, 255);
-      doc.text('Historial de Ventas', 12, 14);
+      doc.text('Historial de Ventas', tituloX, 16);
 
       // Período (derecha)
       doc.setFontSize(8);
@@ -338,7 +355,7 @@ const HistorialVentas = () => {
           d.setFontSize(7);
           d.setTextColor(148, 163, 184);
           d.text(
-            `Página ${pageNumber} de ${pageCount}   ·   SuperMercado Mapache`,
+            `Página ${pageNumber} de ${pageCount}   ·   ${config.nombreNegocio}`,
             pg.getWidth() / 2,
             pg.getHeight() - 5,
             { align: 'center' }

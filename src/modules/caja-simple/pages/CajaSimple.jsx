@@ -1,12 +1,24 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../shared/hooks/useAuth';
+import { useConfiguracion } from '../../../shared/hooks/useConfiguracion';
 import { formatCurrency } from '../../../shared/utils/formatters';
 import escaneoService from '../../escaneo/services/escaneo.service';
 import ventaService from '../../ventas/services/venta.service';
 import cajaService from '../../caja/services/caja.service';
 
 // ─── Pantalla de caja cerrada / abrir turno ──────────────────────────────────
+// Logo y nombre del negocio (Configuración)
+const Marca = () => {
+  const { config, logoSrc } = useConfiguracion();
+  return (
+    <span className="flex items-center gap-2 text-xl font-black tracking-tight min-w-0">
+      <img src={logoSrc} alt="" className="h-8 w-8 object-contain rounded bg-white/90 p-0.5 shrink-0" />
+      <span className="truncate">{config.nombreNegocio}</span>
+    </span>
+  );
+};
+
 const PantallaSinTurno = ({ onLogout, onAbrioTurno, onRegresar }) => {
   const [monto, setMonto] = useState('0');
   const [loading, setLoading] = useState(false);
@@ -33,12 +45,12 @@ const PantallaSinTurno = ({ onLogout, onAbrioTurno, onRegresar }) => {
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col">
       {/* Header igual al POS */}
-      <header className="bg-indigo-700 text-white px-6 py-3 flex items-center justify-between shrink-0">
-        <span className="text-xl font-black tracking-tight">🏪 SuperMapache</span>
+      <header className="bg-secondary-700 text-white px-6 py-3 flex items-center justify-between shrink-0">
+        <Marca />
         {onRegresar && (
           <button
             onClick={onRegresar}
-            className="px-5 py-2 bg-indigo-900 hover:bg-indigo-800 rounded-xl text-sm font-bold transition-colors"
+            className="px-5 py-2 bg-secondary-900 hover:bg-secondary-800 rounded-xl text-sm font-bold transition-colors"
           >
             ← Regresar
           </button>
@@ -65,7 +77,7 @@ const PantallaSinTurno = ({ onLogout, onAbrioTurno, onRegresar }) => {
             onChange={e => { setMonto(e.target.value); setError(''); }}
             onKeyDown={e => { if (e.key === 'Enter') handleAbrir(); }}
             autoFocus
-            className="w-full text-center text-3xl font-black py-4 px-4 border-2 border-indigo-300 focus:border-indigo-600 rounded-2xl outline-none bg-white transition-colors"
+            className="w-full text-center text-3xl font-black py-4 px-4 border-2 border-secondary-300 focus:border-secondary-600 rounded-2xl outline-none bg-white transition-colors"
           />
           {error && <p className="mt-2 text-red-600 font-semibold text-sm">{error}</p>}
         </div>
@@ -92,8 +104,8 @@ const PantallaSinTurno = ({ onLogout, onAbrioTurno, onRegresar }) => {
 // ─── Pantalla post-venta ─────────────────────────────────────────────────────
 const PantallaVentaLista = ({ venta, cambio, metodoPago, onNuevaVenta }) => (
   <div className="min-h-screen bg-gray-100 flex flex-col">
-    <header className="bg-indigo-700 text-white px-6 py-3 flex items-center shrink-0">
-      <span className="text-xl font-black tracking-tight">🏪 SuperMapache</span>
+    <header className="bg-secondary-700 text-white px-6 py-3 flex items-center shrink-0">
+      <Marca />
     </header>
     <div className="flex-1 flex items-center justify-center p-6">
       <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden">
@@ -118,7 +130,7 @@ const PantallaVentaLista = ({ venta, cambio, metodoPago, onNuevaVenta }) => (
         <div className="p-6">
           <button
             onClick={onNuevaVenta}
-            className="w-full py-5 bg-indigo-600 hover:bg-indigo-700 text-white text-2xl font-black rounded-2xl transition-colors"
+            className="w-full py-5 bg-secondary-600 hover:bg-secondary-700 text-white text-2xl font-black rounded-2xl transition-colors"
           >
             ＋ Nueva Venta
           </button>
@@ -364,10 +376,10 @@ const CajaSimple = () => {
     <div className="min-h-screen bg-gray-100 flex flex-col select-none">
 
       {/* Header */}
-      <header className="bg-indigo-700 text-white px-6 py-3 flex items-center justify-between shrink-0">
+      <header className="bg-secondary-700 text-white px-6 py-3 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-4">
-          <span className="text-xl font-black tracking-tight">🏪 SuperMapache</span>
-          <span className="text-indigo-300 text-sm hidden sm:block">
+          <Marca />
+          <span className="text-secondary-300 text-sm hidden sm:block">
             Turno #{turno.id} · {user?.nombre}
           </span>
         </div>
@@ -375,14 +387,14 @@ const CajaSimple = () => {
           {puedeRegresar && (
             <button
               onClick={handleRegresar}
-              className="px-5 py-2 bg-indigo-900 hover:bg-indigo-800 rounded-xl text-sm font-bold transition-colors"
+              className="px-5 py-2 bg-secondary-900 hover:bg-secondary-800 rounded-xl text-sm font-bold transition-colors"
             >
               ← Regresar
             </button>
           )}
           <button
             onClick={handleLogout}
-            className="px-5 py-2 bg-indigo-900 hover:bg-red-600 rounded-xl text-sm font-bold transition-colors"
+            className="px-5 py-2 bg-secondary-900 hover:bg-red-600 rounded-xl text-sm font-bold transition-colors"
           >
             Salir
           </button>
@@ -390,7 +402,7 @@ const CajaSimple = () => {
       </header>
 
       {/* Campo de escaneo */}
-      <div className="bg-white border-b-4 border-indigo-200 px-4 py-4 shrink-0">
+      <div className="bg-white border-b-4 border-secondary-200 px-4 py-4 shrink-0">
         <div className="flex gap-3 max-w-3xl mx-auto">
           <input
             ref={inputRef}
@@ -402,12 +414,12 @@ const CajaSimple = () => {
             disabled={loadingScan}
             autoFocus
             autoComplete="off"
-            className="flex-1 text-xl px-5 py-4 border-2 border-indigo-300 focus:border-indigo-600 rounded-xl outline-none bg-indigo-50 placeholder-indigo-300 font-mono transition-colors disabled:opacity-60"
+            className="flex-1 text-xl px-5 py-4 border-2 border-secondary-300 focus:border-secondary-600 rounded-xl outline-none bg-secondary-50 placeholder-secondary-300 font-mono transition-colors disabled:opacity-60"
           />
           <button
             onClick={escanear}
             disabled={loadingScan}
-            className="px-7 py-4 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white text-xl font-black rounded-xl transition-colors"
+            className="px-7 py-4 bg-secondary-600 hover:bg-secondary-700 disabled:bg-secondary-300 text-white text-xl font-black rounded-xl transition-colors"
           >
             OK
           </button>
@@ -464,7 +476,7 @@ const CajaSimple = () => {
 
                 {/* Subtotal */}
                 <div className="w-28 text-right shrink-0">
-                  <p className="text-2xl font-black text-indigo-700">
+                  <p className="text-2xl font-black text-secondary-700">
                     {formatCurrency(item.precioUnitario * item.cantidad)}
                   </p>
                 </div>
@@ -486,11 +498,11 @@ const CajaSimple = () => {
         <aside className="w-80 bg-white border-l-2 border-gray-200 flex flex-col p-5 gap-5 shrink-0 overflow-y-auto">
 
           {/* Total */}
-          <div className="bg-indigo-600 rounded-2xl p-5 text-center">
-            <p className="text-indigo-200 text-sm font-semibold uppercase tracking-widest mb-1">Total</p>
+          <div className="bg-secondary-600 rounded-2xl p-5 text-center">
+            <p className="text-secondary-200 text-sm font-semibold uppercase tracking-widest mb-1">Total</p>
             <p className="text-5xl font-black text-white">{formatCurrency(total)}</p>
             {cantidadItems > 0 && (
-              <p className="text-indigo-300 text-sm mt-2">
+              <p className="text-secondary-300 text-sm mt-2">
                 {cantidadItems} {cantidadItems === 1 ? 'producto' : 'productos'}
               </p>
             )}
@@ -514,7 +526,7 @@ const CajaSimple = () => {
                   }}
                   className={`py-4 px-2 rounded-xl font-bold text-sm transition-all border-2 ${
                     metodoPago === value
-                      ? 'border-indigo-500 bg-indigo-50 text-indigo-700 shadow-sm'
+                      ? 'border-secondary-500 bg-secondary-50 text-secondary-700 shadow-sm'
                       : 'border-gray-200 bg-gray-50 text-gray-500 hover:border-gray-300'
                   }`}
                 >
@@ -542,7 +554,7 @@ const CajaSimple = () => {
                   onChange={e => { setDineroRecibido(e.target.value); setVentaError(''); }}
                   onKeyDown={e => { if (e.key === 'Enter') finalizarVenta(); }}
                   placeholder="0.00"
-                  className="w-full pl-10 pr-4 py-4 text-3xl font-black border-2 border-gray-300 focus:border-indigo-500 rounded-xl outline-none bg-gray-50 transition-colors"
+                  className="w-full pl-10 pr-4 py-4 text-3xl font-black border-2 border-gray-300 focus:border-secondary-500 rounded-xl outline-none bg-gray-50 transition-colors"
                 />
               </div>
 
