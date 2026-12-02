@@ -73,6 +73,27 @@ class ProductoService {
   async reactivate(id) {
     return await api.put(`/productos/${id}/reactivar`);
   }
+
+  // ── Carga masiva ──
+
+  /** Plantilla de Excel (Blob) con listas desplegables de categorías y unidades. */
+  async descargarPlantilla() {
+    return await api.get('/productos/importacion/plantilla', { responseType: 'blob' });
+  }
+
+  /**
+   * Sube el Excel (y las fotos opcionales), valida y registra los productos válidos.
+   * Tiempo de espera amplio: puede incluir cientos de productos y fotos.
+   */
+  async importar(archivo, imagenes = [], onProgreso) {
+    const formData = new FormData();
+    formData.append('archivo', archivo);
+    imagenes.forEach((img) => formData.append('imagenes', img));
+    return await api.post('/productos/importacion', formData, {
+      timeout: 5 * 60 * 1000,
+      onUploadProgress: (e) => onProgreso?.(e.total ? Math.round((e.loaded / e.total) * 100) : null),
+    });
+  }
 }
 
 export default new ProductoService();

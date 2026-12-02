@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNotification } from '../../../shared/hooks/useNotification';
+import { useAuth } from '../../../shared/hooks/useAuth';
 import productoService from '../services/producto.service';
 import categoriaService from '../../categorias/services/categoria.service';
 import Button from '../../../shared/components/UI/Button';
@@ -18,14 +19,19 @@ import {
   BarChart3,
   CheckCircle,
   XCircle,
-  AlertTriangle
+  AlertTriangle,
+  FileSpreadsheet
 } from 'lucide-react';
 import FormularioProducto from '../components/FormularioProducto';
+import ImportarProductos from '../components/ImportarProductos';
 import { formatCurrency } from '../../../shared/utils/formatters';
 import { STORAGE_URL } from '../../../shared/utils/constants';
 
 const Productos = () => {
   const { showSuccess, showError } = useNotification();
+  const { user } = useAuth();
+  const puedeImportar = ['administrador', 'supervisor'].includes(user?.rol);
+  const [importando, setImportando] = useState(false);
   const [productos, setProductos] = useState([]);
   const [categorias, setCategorias] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -230,10 +236,18 @@ const Productos = () => {
           </p>
         </div>
 
-        <Button onClick={handleCreate} size="lg">
-          <Plus size={20} />
-          Nuevo Producto
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          {puedeImportar && (
+            <Button variant="outline" onClick={() => setImportando(true)} size="lg">
+              <FileSpreadsheet size={20} />
+              Carga masiva
+            </Button>
+          )}
+          <Button onClick={handleCreate} size="lg">
+            <Plus size={20} />
+            Nuevo Producto
+          </Button>
+        </div>
       </div>
 
       {/* Estadísticas rápidas */}
@@ -314,7 +328,10 @@ const Productos = () => {
           <div className="sm:w-56">
             <select
               value={filtroCategoria}
-              onChange={(e) => setFiltroCategoria(e.target.value)}
+              onChange={(e) => {
+                setFiltroCategoria(e.target.value);
+                setPagination(prev => ({ ...prev, page: 1 }));
+              }}
               className="w-full px-4 py-2 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-bg text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500"
             >
               <option value="">Todas las categorías</option>
@@ -433,6 +450,16 @@ const Productos = () => {
           )}
         </>
       )}
+
+      {/* Carga masiva desde Excel */}
+      <ImportarProductos
+        isOpen={importando}
+        onClose={() => setImportando(false)}
+        onImportado={() => {
+          cargarProductos();
+          cargarStats();
+        }}
+      />
 
       {/* Modal crear/editar/ver */}
       <Modal
