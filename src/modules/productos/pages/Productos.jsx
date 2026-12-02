@@ -20,10 +20,12 @@ import {
   CheckCircle,
   XCircle,
   AlertTriangle,
-  FileSpreadsheet
+  FileSpreadsheet,
+  Barcode
 } from 'lucide-react';
 import FormularioProducto from '../components/FormularioProducto';
 import ImportarProductos from '../components/ImportarProductos';
+import EtiquetasModal from '../components/EtiquetasModal';
 import { formatCurrency } from '../../../shared/utils/formatters';
 import { STORAGE_URL } from '../../../shared/utils/constants';
 
@@ -32,6 +34,8 @@ const Productos = () => {
   const { user } = useAuth();
   const puedeImportar = ['administrador', 'supervisor'].includes(user?.rol);
   const [importando, setImportando] = useState(false);
+  // null = cerrado; [] = abierto sin productos; [producto] = abierto con ese producto
+  const [etiquetasDe, setEtiquetasDe] = useState(null);
   const [productos, setProductos] = useState([]);
   const [categorias, setCategorias] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -237,6 +241,10 @@ const Productos = () => {
         </div>
 
         <div className="flex flex-wrap gap-2">
+          <Button variant="outline" onClick={() => setEtiquetasDe([])} size="lg">
+            <Barcode size={20} />
+            Etiquetas
+          </Button>
           {puedeImportar && (
             <Button variant="outline" onClick={() => setImportando(true)} size="lg">
               <FileSpreadsheet size={20} />
@@ -390,6 +398,7 @@ const Productos = () => {
                 onDelete={handleDelete}
                 onView={handleView}
                 onReactivate={handleReactivate}
+                onEtiqueta={(p) => setEtiquetasDe([p])}
                 reactivando={reactivando}
               />
             ))}
@@ -450,6 +459,15 @@ const Productos = () => {
           )}
         </>
       )}
+
+      {/* Códigos de barras y etiquetas */}
+      <EtiquetasModal
+        isOpen={etiquetasDe !== null}
+        onClose={() => setEtiquetasDe(null)}
+        productosIniciales={etiquetasDe ?? []}
+        puedeGenerar={puedeImportar}
+        onCodigosGenerados={cargarProductos}
+      />
 
       {/* Carga masiva desde Excel */}
       <ImportarProductos
@@ -596,7 +614,7 @@ const Productos = () => {
 };
 
 // Componente para tarjeta de producto
-const ProductoCard = ({ producto, onEdit, onDelete, onView, onReactivate, reactivando }) => {
+const ProductoCard = ({ producto, onEdit, onDelete, onView, onReactivate, onEtiqueta, reactivando }) => {
   const margen = parseFloat(producto.margenGanancia) || 0;
 
   return (
@@ -677,10 +695,12 @@ const ProductoCard = ({ producto, onEdit, onDelete, onView, onReactivate, reacti
 
         {/* Códigos */}
         <div className="space-y-1 mb-4">
-          {producto.codigoBarras && (
+          {producto.codigoBarras ? (
             <p className="text-xs text-gray-500 dark:text-gray-400">
               <span className="font-medium">Código:</span> {producto.codigoBarras}
             </p>
+          ) : (
+            <p className="text-xs text-amber-600 dark:text-amber-400">Sin código de barras</p>
           )}
           {producto.sku && (
             <p className="text-xs text-gray-500 dark:text-gray-400">
@@ -704,6 +724,13 @@ const ProductoCard = ({ producto, onEdit, onDelete, onView, onReactivate, reacti
           >
             <Edit size={16} />
             <span className="text-sm">Editar</span>
+          </button>
+          <button
+            onClick={() => onEtiqueta(producto)}
+            className="py-2 px-3 bg-gray-100 hover:bg-gray-200 dark:bg-dark-hover dark:hover:bg-gray-700 rounded-lg transition-colors flex items-center justify-center text-gray-700 dark:text-gray-300"
+            title={producto.codigoBarras ? 'Imprimir etiqueta' : 'Generar código de barras'}
+          >
+            <Barcode size={16} />
           </button>
           {producto.activo ? (
             <button

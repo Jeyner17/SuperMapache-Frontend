@@ -74,6 +74,18 @@ class ProductoService {
     return await api.put(`/productos/${id}/reactivar`);
   }
 
+  // ── Códigos de barras ──
+
+  /** Genera un EAN-13 interno para un producto que no tiene código. */
+  async generarCodigoBarras(id) {
+    return await api.post(`/productos/${id}/codigo-barras`);
+  }
+
+  /** Genera códigos para todos los productos activos que no tienen. */
+  async generarCodigosFaltantes() {
+    return await api.post('/productos/codigos-barras/generar-faltantes', null, { timeout: 2 * 60 * 1000 });
+  }
+
   // ── Carga masiva ──
 
   /** Plantilla de Excel (Blob) con listas desplegables de categorías y unidades. */
