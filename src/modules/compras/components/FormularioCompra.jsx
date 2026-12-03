@@ -304,7 +304,7 @@ const FormularioCompra = ({ proveedores, onSubmit, onCancel }) => {
                     key={producto.id}
                     type="button"
                     onClick={() => handleAgregarProducto(producto)}
-                    className="w-full p-3 text-left hover:bg-gray-100 dark:hover:bg-dark-hover transition-colors border-b border-gray-200 dark:border-dark-border last:border-0"
+                    className="w-full p-3 text-left hover:bg-primary-100 dark:hover:bg-dark-hover transition-colors border-b border-gray-200 dark:border-dark-border last:border-0"
                   >
                     <p className="font-medium text-gray-900 dark:text-white">
                       {producto.nombre}

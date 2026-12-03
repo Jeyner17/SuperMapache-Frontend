@@ -11,7 +11,7 @@ const UltimasVentas = ({ datos, loading }) => {
         <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Últimas Ventas</h2>
         <button
           onClick={() => navigate('/pos')}
-          className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline"
+          className="text-xs text-primary-600 dark:text-primary-400 hover:underline"
         >
           Ir al POS
         </button>
@@ -29,17 +29,17 @@ const UltimasVentas = ({ datos, loading }) => {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-100 dark:border-gray-700">
-                <th className="text-left pb-2 text-xs text-gray-400 font-medium">N° Venta</th>
-                <th className="text-left pb-2 text-xs text-gray-400 font-medium">Fecha</th>
-                <th className="text-left pb-2 text-xs text-gray-400 font-medium">Pago</th>
-                <th className="text-right pb-2 text-xs text-gray-400 font-medium">Total</th>
+              <tr className="border-b-2 border-primary-200 dark:border-gray-700">
+                <th className="text-left pb-2 text-xs text-primary-700 dark:text-primary-300 font-semibold">N° Venta</th>
+                <th className="text-left pb-2 text-xs text-primary-700 dark:text-primary-300 font-semibold">Fecha</th>
+                <th className="text-left pb-2 text-xs text-primary-700 dark:text-primary-300 font-semibold">Pago</th>
+                <th className="text-right pb-2 text-xs text-primary-700 dark:text-primary-300 font-semibold">Total</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50 dark:divide-gray-800">
               {datos.map((v) => (
-                <tr key={v.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
-                  <td className="py-2 font-mono text-xs text-indigo-600 dark:text-indigo-400">
+                <tr key={v.id} className="hover:bg-primary-50 dark:hover:bg-gray-800/50">
+                  <td className="py-2 font-mono text-xs text-primary-600 dark:text-primary-400">
                     {v.numero_venta}
                   </td>
                   <td className="py-2 text-xs text-gray-500">

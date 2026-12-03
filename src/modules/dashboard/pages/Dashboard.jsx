@@ -1,5 +1,6 @@
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import { useState, useEffect } from 'react';
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, LayoutDashboard } from 'lucide-react';
 import { useAuth } from '../../../shared/hooks/useAuth';
 import reporteService from '../../reportes/services/reporte.service';
 import KPIGrid            from '../components/KPIGrid';
@@ -43,24 +44,20 @@ const Dashboard = () => {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-800 dark:text-white">
-            Hola, {user?.nombre?.split(' ')[0] || 'Usuario'}
-          </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-            {new Date().toLocaleDateString('es-MX', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-          </p>
-        </div>
+      <PageHeader
+        icon={LayoutDashboard}
+        title={`Hola, ${user?.nombre?.split(' ')[0] || 'Usuario'}`}
+        subtitle={new Date().toLocaleDateString('es-MX', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+      >
         <button
           onClick={() => cargarDatos(true)}
           disabled={refreshing}
-          className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors disabled:opacity-50"
+          className="flex items-center gap-2 px-3 py-2 text-sm rounded-lg text-white bg-white/15 hover:bg-white/25 border border-white/40 transition-colors disabled:opacity-50"
         >
           <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
           Actualizar
         </button>
-      </div>
+      </PageHeader>
 
       {/* KPIs */}
       <KPIGrid kpis={kpis} loading={loading} />

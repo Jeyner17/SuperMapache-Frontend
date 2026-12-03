@@ -11,7 +11,7 @@ const CustomTooltip = ({ active, payload, label }) => {
   return (
     <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-3 shadow-lg">
       <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">{label}</p>
-      <p className="text-sm font-bold text-indigo-600 dark:text-indigo-400">
+      <p className="text-sm font-bold text-primary-600 dark:text-primary-400">
         {formatCurrency(payload[0].value)}
       </p>
     </div>
@@ -27,7 +27,7 @@ const VentasChart = ({ datos, loading }) => {
     </h2>
     {loading ? (
       <div className="h-52 flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-primary-500 border-t-transparent rounded-full animate-spin" />
       </div>
     ) : datos.length === 0 ? (
       <div className="h-52 flex items-center justify-center text-sm text-gray-400">Sin datos</div>

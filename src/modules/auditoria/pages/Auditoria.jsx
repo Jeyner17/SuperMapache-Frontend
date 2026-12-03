@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Card from '../../../shared/components/UI/Card';
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import Button from '../../../shared/components/UI/Button';
 import Badge from '../../../shared/components/UI/Badge';
 import Loading from '../../../shared/components/UI/Loading';
@@ -102,21 +103,17 @@ const Auditoria = () => {
   const selectCls = 'px-3 py-2.5 border border-gray-300 dark:border-dark-border rounded-lg bg-white dark:bg-dark-card text-gray-900 dark:text-white text-sm focus:ring-2 focus:ring-primary-500';
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-            <Shield size={24} className="text-primary-600" /> Auditoría del Sistema
-          </h1>
-          <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
-            Registro de todas las acciones — <strong>{pagination.total}</strong> entradas
-          </p>
-        </div>
-        <Button variant="secondary" onClick={exportarCSV} icon={<Download size={16} />}>
+      <PageHeader
+        icon={Shield}
+        title="Auditoría del Sistema"
+        subtitle={<>Registro de todas las acciones — <strong>{pagination.total}</strong> entradas</>}
+      >
+        <Button variant="bannerOutline" onClick={exportarCSV} icon={<Download size={16} />}>
           Exportar CSV
         </Button>
-      </div>
+      </PageHeader>
 
       {/* Filtros */}
       <Card className="p-4">
@@ -165,7 +162,7 @@ const Auditoria = () => {
           <>
             <div className="overflow-x-auto">
               <table className="w-full text-sm min-w-[700px]">
-                <thead className="bg-gray-50 dark:bg-dark-hover border-b border-gray-200 dark:border-dark-border">
+                <thead className="table-head">
                   <tr>
                     <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase whitespace-nowrap w-36">Fecha y hora</th>
                     <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase w-40">Usuario</th>
@@ -178,7 +175,7 @@ const Auditoria = () => {
                 </thead>
                 <tbody className="divide-y divide-gray-100 dark:divide-dark-border">
                   {registros.map(r => (
-                    <tr key={r.id} className="hover:bg-gray-50 dark:hover:bg-dark-hover">
+                    <tr key={r.id} className="hover:bg-primary-50 dark:hover:bg-dark-hover">
                       {/* Fecha */}
                       <td className="px-4 py-3 text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap font-mono">
                         {formatDateTime(getFecha(r)) || <span className="opacity-40">—</span>}

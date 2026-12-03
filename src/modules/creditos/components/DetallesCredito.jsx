@@ -91,7 +91,7 @@ const DetallesCredito = ({ credito, onClose }) => {
           <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Historial de pagos</h4>
           <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-dark-border">
             <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700 text-sm">
-              <thead className="bg-gray-50 dark:bg-dark-hover">
+              <thead className="table-head">
                 <tr>
                   <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Fecha</th>
                   <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Método</th>
@@ -103,7 +103,7 @@ const DetallesCredito = ({ credito, onClose }) => {
                 {credito.pagos.map(pago => {
                   const MetodoIcon = metodoPagoIcon[pago.metodoPago] || Banknote;
                   return (
-                    <tr key={pago.id} className="hover:bg-gray-50 dark:hover:bg-dark-hover">
+                    <tr key={pago.id} className="hover:bg-primary-50 dark:hover:bg-dark-hover">
                       <td className="px-4 py-3 whitespace-nowrap text-gray-700 dark:text-gray-300">
                         {formatDateTime(pago.fechaPago)}
                       </td>

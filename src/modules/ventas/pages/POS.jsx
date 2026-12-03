@@ -4,6 +4,7 @@ import ventaService from '../services/venta.service';
 import cajaService from '../../caja/services/caja.service';
 import BarcodeScanner from '../../escaneo/components/BarcodeScanner';
 import Card from '../../../shared/components/UI/Card';
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import Button from '../../../shared/components/UI/Button';
 import Modal from '../../../shared/components/UI/Modal';
 import {
@@ -14,6 +15,7 @@ import {
   AlertCircle,
   Receipt,
   History,
+  Store
 } from 'lucide-react';
 import ModalPago from '../components/ModalPago';
 import ReciboVenta from '../components/ReciboVenta';
@@ -195,8 +197,14 @@ const POS = () => {
   return (
     <div className="flex flex-col animate-fade-in">
 
+      <PageHeader
+        icon={Store}
+        title="Punto de Venta"
+        subtitle="Escanea productos o agrégalos manualmente"
+      />
+
       {/* ── Barra de pestañas ── */}
-      <div className="flex-shrink-0 flex border-b border-gray-200 dark:border-dark-border mb-4">
+      <div className="flex-shrink-0 flex border-b border-gray-200 dark:border-dark-border mt-3 mb-4">
         <TabBtn
           activo={activeTab === 'pos'}
           onClick={() => setActiveTab('pos')}
@@ -224,15 +232,6 @@ const POS = () => {
 
       {/* ── Panel Izquierdo: Escáner + Carrito ── */}
       <div className="flex-1 flex flex-col gap-6">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
-            Punto de Venta
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Escanea productos o agrégalos manualmente
-          </p>
-        </div>
-
         <div className="flex-shrink-0">
           <BarcodeScanner
             key={scannerKey}
@@ -312,7 +311,7 @@ const POS = () => {
                       <div className="flex items-center bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-lg overflow-hidden">
                         <button
                           onClick={() => actualizarCantidad(item.producto_id, item.cantidad - 1)}
-                          className="w-8 h-8 flex items-center justify-center text-gray-500 hover:bg-gray-100 dark:hover:bg-dark-hover transition-colors"
+                          className="w-8 h-8 flex items-center justify-center text-gray-500 hover:bg-primary-100 dark:hover:bg-dark-hover transition-colors"
                         >
                           <Minus size={13} />
                         </button>
@@ -329,7 +328,7 @@ const POS = () => {
                         <button
                           onClick={() => actualizarCantidad(item.producto_id, item.cantidad + 1)}
                           disabled={item.cantidad >= item.stock_disponible}
-                          className="w-8 h-8 flex items-center justify-center text-gray-500 hover:bg-gray-100 dark:hover:bg-dark-hover transition-colors disabled:opacity-30"
+                          className="w-8 h-8 flex items-center justify-center text-gray-500 hover:bg-primary-100 dark:hover:bg-dark-hover transition-colors disabled:opacity-30"
                         >
                           <Plus size={13} />
                         </button>

@@ -51,7 +51,7 @@ body {
 
 /* Modo claro */
 body {
-  background-color: #faf5ff;
+  background-color: rgb(var(--color-primary-50));
   color: #3b0764;
 }
 
@@ -72,7 +72,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: rgb(var(--color-primary-300));
   border-radius: 4px;
 }
 
@@ -81,7 +81,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: rgb(var(--color-primary-400));
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
@@ -102,15 +102,60 @@ body {
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
 }
 
-/* Gradientes */
-.gradient-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+/* Superficies de marca: usan las variables de color, así siguen lo elegido en Configuración */
+.brand-gradient {
+  /* --brand-shade lo calcula branding.js cuando el color elegido es muy claro */
+  --capa: rgb(0 0 0 / var(--brand-shade, 0));
+  background-image:
+    linear-gradient(var(--capa), var(--capa)),
+    linear-gradient(
+      120deg,
+      rgb(var(--color-primary-700)) 0%,
+      rgb(var(--color-primary-600)) 45%,
+      rgb(var(--color-secondary-600)) 100%
+    );
 }
 
-.gradient-secondary {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+.dark .brand-gradient {
+  --capa: rgb(0 0 0 / max(var(--brand-shade, 0), 0.25));
 }
 
-.gradient-success {
-  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+/* Barras (título de página y de ventanas): en modo oscuro usan el mismo fondo que el menú */
+.dark .brand-bar {
+  background-image: none;
+  background-color: #252937;
+  border-bottom: 1px solid #3d4152;
+}
+
+.brand-page {
+  background-color: rgb(var(--color-primary-50));
+  background-image: linear-gradient(
+    160deg,
+    rgb(var(--color-primary-100)) 0%,
+    rgb(var(--color-primary-50)) 45%,
+    rgb(var(--color-secondary-100)) 100%
+  );
+  background-attachment: fixed;
+}
+
+.dark .brand-page {
+  background-color: #1a1d2e;
+  background-image: linear-gradient(160deg, rgb(var(--color-primary-900) / 0.22) 0%, transparent 50%);
+}
+
+/* Cabecera de tablas */
+.table-head {
+  background-color: rgb(var(--color-primary-100));
+}
+
+.table-head th {
+  color: rgb(var(--color-primary-800));
+}
+
+.dark .table-head {
+  background-color: #2d3142;
+}
+
+.dark .table-head th {
+  color: rgb(var(--color-primary-200));
 }

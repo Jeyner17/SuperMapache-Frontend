@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useNotification } from '../../../shared/hooks/useNotification';
 import cajaService from '../services/caja.service';
 import Card from '../../../shared/components/UI/Card';
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import Button from '../../../shared/components/UI/Button';
 import Modal from '../../../shared/components/UI/Modal';
 import Badge from '../../../shared/components/UI/Badge';
@@ -136,35 +137,30 @@ const Caja = () => {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-800 dark:text-white">Caja</h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Control de apertura, cierre y movimientos de efectivo
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Tooltip text="Actualizar">
-            <button
-              onClick={() => { cargarTurnoActivo(); cargarHistorial(); }}
-              className="p-2 hover:bg-gray-100 dark:hover:bg-dark-hover rounded-lg transition-colors"
-            >
-              <RefreshCw size={20} className="text-gray-600 dark:text-gray-400" />
-            </button>
-          </Tooltip>
-          {!turnoActivo ? (
-            <Button onClick={() => abrirModal('abrir')} size="lg">
-              <Wallet size={20} />
-              Abrir Caja
-            </Button>
-          ) : (
-            <Button variant="danger" onClick={() => abrirModal('cerrar')} size="lg">
-              <Wallet size={20} />
-              Cerrar Caja
-            </Button>
-          )}
-        </div>
-      </div>
+      <PageHeader
+        icon={Wallet}
+        title="Caja"
+        subtitle="Control de apertura, cierre y movimientos de efectivo"
+      >
+        <button
+          title="Actualizar"
+          onClick={() => { cargarTurnoActivo(); cargarHistorial(); }}
+          className="p-2 hover:bg-white/20 rounded-lg transition-colors"
+        >
+          <RefreshCw size={20} />
+        </button>
+        {!turnoActivo ? (
+          <Button variant="banner" onClick={() => abrirModal('abrir')}>
+            <Wallet size={20} />
+            Abrir Caja
+          </Button>
+        ) : (
+          <Button variant="danger" onClick={() => abrirModal('cerrar')}>
+            <Wallet size={20} />
+            Cerrar Caja
+          </Button>
+        )}
+      </PageHeader>
 
       {/* Panel del turno activo */}
       {turnoActivo ? (
@@ -242,7 +238,7 @@ const Caja = () => {
           <Wallet className="w-16 h-16 mx-auto mb-4 text-gray-400" />
           <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-2">No hay caja abierta</h3>
           <p className="text-gray-600 dark:text-gray-400 mb-6">Abre la caja para comenzar a registrar ventas y movimientos</p>
-          <Button onClick={() => abrirModal('abrir')}>
+          <Button onClick={() => abrirModal('abrir')} className="mx-auto">
             <Wallet size={20} />
             Abrir Caja Ahora
           </Button>
@@ -265,10 +261,10 @@ const Caja = () => {
             <p className="text-gray-500 dark:text-gray-400">No hay turnos registrados</p>
           </Card>
         ) : (
-          <Card>
+          <Card className="overflow-hidden">
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                <thead className="bg-gray-50 dark:bg-dark-hover">
+                <thead className="table-head">
                   <tr>
                     {['Turno', 'Cajero', 'Apertura', 'Cierre', 'Efectivo', 'Total Esperado', 'Diferencia', 'Estado', ''].map(h => (
                       <th key={h} className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">{h}</th>
@@ -279,7 +275,7 @@ const Caja = () => {
                   {turnos.map(t => {
                     const dif = t.diferencia !== null ? parseFloat(t.diferencia) : null;
                     return (
-                      <tr key={t.id} className="hover:bg-gray-50 dark:hover:bg-dark-hover">
+                      <tr key={t.id} className="hover:bg-primary-50 dark:hover:bg-dark-hover">
                         <td className="px-4 py-3 font-medium text-gray-900 dark:text-white text-sm">{t.numeroTurno}</td>
                         <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">{t.usuario?.nombre}</td>
                         <td className="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">{formatDateTime(t.fechaApertura)}</td>

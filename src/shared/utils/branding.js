@@ -71,6 +71,17 @@ const luminance = (hex) => {
 /** Contraste del color contra texto blanco (los botones usan texto blanco). */
 export const contrastWithWhite = (hex) => (isHexColor(hex) ? 1.05 / (luminance(hex) + 0.05) : 21);
 
+/**
+ * Cuánto negro (0–0.6) hay que superponer al degradado de marca para que el texto blanco
+ * se lea. Con los colores predeterminados es 0; solo actúa con colores muy claros.
+ */
+const shadeForWhiteText = (hexes) => {
+  let shade = 0;
+  const legible = (hex) => contrastWithWhite(rgbToHex(mix(hexToRgb(hex), [0, 0, 0], shade))) >= 3.7;
+  while (shade < 0.6 && !hexes.every(legible)) shade += 0.05;
+  return shade;
+};
+
 export const resolveLogoSrc = (logoUrl) => (logoUrl ? `${STORAGE_URL}${logoUrl}` : DEFAULT_LOGO);
 
 /** Aplica colores, título de la pestaña y favicon al documento. */
@@ -86,6 +97,8 @@ export const applyBranding = (config) => {
       root.style.setProperty(`--color-${name}-${shade}`, hexToRgb(palette[shade]).join(' '));
     });
   });
+
+  root.style.setProperty('--brand-shade', shadeForWhiteText([palettes.primary[600], palettes.secondary[600]]).toFixed(2));
 
   if (config.nombreNegocio) document.title = config.nombreNegocio;
 

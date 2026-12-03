@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Card from '../../../shared/components/UI/Card';
+import StatCard from '../../../shared/components/UI/StatCard';
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import Button from '../../../shared/components/UI/Button';
 import Badge from '../../../shared/components/UI/Badge';
 import Modal from '../../../shared/components/UI/Modal';
@@ -168,41 +170,29 @@ const Creditos = () => {
   };
 
   const tarjetasResumen = resumen ? [
-    { label: 'Total Pendiente',  value: formatCurrency(resumen.totalPendiente ?? 0),      color: 'text-red-600',     icon: TrendingUp },
-    { label: 'Total Vencido',    value: formatCurrency(resumen.totalVencido ?? 0),         color: 'text-orange-600',  icon: AlertCircle },
-    { label: 'Clientes Activos', value: resumen.totalClientes ?? 0,                        color: 'text-primary-600', icon: UserCheck },
-    { label: 'Créditos Activos', value: resumen.totalCreditosActivos ?? 0,                 color: 'text-blue-600',    icon: CreditCard },
+    { label: 'Total Pendiente',  value: formatCurrency(resumen.totalPendiente ?? 0),      tone: 'red', icon: TrendingUp },
+    { label: 'Total Vencido',    value: formatCurrency(resumen.totalVencido ?? 0),         tone: 'orange', icon: AlertCircle },
+    { label: 'Clientes Activos', value: resumen.totalClientes ?? 0,                        tone: 'primary', icon: UserCheck },
+    { label: 'Créditos Activos', value: resumen.totalCreditosActivos ?? 0,                 tone: 'blue', icon: CreditCard },
   ] : [];
 
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Créditos / Fiado</h1>
-          <p className="text-gray-500 dark:text-gray-400 text-sm">Gestión de clientes y deudas a crédito</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="secondary" onClick={() => setModalNuevoCliente(true)}>
-            <Users size={16} className="mr-1.5" /> Nuevo Cliente
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        icon={CreditCard}
+        title="Créditos / Fiado"
+        subtitle="Gestión de clientes y deudas a crédito"
+      >
+        <Button variant="bannerOutline" onClick={() => setModalNuevoCliente(true)}>
+          <Users size={16} className="mr-1.5" /> Nuevo Cliente
+        </Button>
+      </PageHeader>
 
       {/* Tarjetas resumen */}
       {resumen && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {tarjetasResumen.map(({ label, value, color, icon: Icon }) => (
-            <Card key={label} className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">{label}</p>
-                  <p className={`text-xl font-bold ${color}`}>{value}</p>
-                </div>
-                <Icon size={24} className={`${color} opacity-60`} />
-              </div>
-            </Card>
-          ))}
+          {tarjetasResumen.map((t) => <StatCard key={t.label} {...t} />)}
         </div>
       )}
 
@@ -225,7 +215,7 @@ const Creditos = () => {
 
       {/* Tab: Créditos */}
       {tab === 'creditos' && (
-        <Card>
+        <Card className="overflow-hidden">
           <div className="p-4 border-b border-gray-200 dark:border-dark-border flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
@@ -248,7 +238,7 @@ const Creditos = () => {
           {loading ? <Loading /> : (
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700 text-sm">
-                <thead className="bg-gray-50 dark:bg-dark-hover">
+                <thead className="table-head">
                   <tr>
                     {['Número', 'Cliente', 'Total', 'Pagado', 'Pendiente', 'Vencimiento', 'Estado', ''].map(h => (
                       <th key={h} className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase whitespace-nowrap">{h}</th>
@@ -262,7 +252,7 @@ const Creditos = () => {
                     const cfg = estadoConfig[c.estado] || estadoConfig.pendiente;
                     const vencido = c.fechaVencimiento && new Date(c.fechaVencimiento) < new Date() && c.estado !== 'pagado';
                     return (
-                      <tr key={c.id} className="hover:bg-gray-50 dark:hover:bg-dark-hover">
+                      <tr key={c.id} className="hover:bg-primary-50 dark:hover:bg-dark-hover">
                         <td className="px-4 py-3 font-mono font-medium text-gray-900 dark:text-white whitespace-nowrap">{c.numeroCredito}</td>
                         <td className="px-4 py-3 text-gray-700 dark:text-gray-300">{c.cliente?.nombre}</td>
                         <td className="px-4 py-3 text-gray-700 dark:text-gray-300 whitespace-nowrap">{formatCurrency(c.montoTotal)}</td>
@@ -299,12 +289,12 @@ const Creditos = () => {
               <span>{pagination.total} créditos</span>
               <div className="flex gap-2">
                 <button disabled={pagination.page === 1} onClick={() => cargarCreditos(pagination.page - 1)}
-                  className="px-3 py-1 rounded border border-gray-300 dark:border-dark-border disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-dark-hover">
+                  className="px-3 py-1 rounded border border-gray-300 dark:border-dark-border disabled:opacity-40 hover:bg-primary-50 dark:hover:bg-dark-hover">
                   Anterior
                 </button>
                 <span className="px-3 py-1">Página {pagination.page} de {pagination.totalPages}</span>
                 <button disabled={pagination.page === pagination.totalPages} onClick={() => cargarCreditos(pagination.page + 1)}
-                  className="px-3 py-1 rounded border border-gray-300 dark:border-dark-border disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-dark-hover">
+                  className="px-3 py-1 rounded border border-gray-300 dark:border-dark-border disabled:opacity-40 hover:bg-primary-50 dark:hover:bg-dark-hover">
                   Siguiente
                 </button>
               </div>
@@ -315,7 +305,7 @@ const Creditos = () => {
 
       {/* Tab: Clientes */}
       {tab === 'clientes' && (
-        <Card>
+        <Card className="overflow-hidden">
           <div className="p-4 border-b border-gray-200 dark:border-dark-border">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
@@ -329,7 +319,7 @@ const Creditos = () => {
           {loading ? <Loading /> : (
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700 text-sm">
-                <thead className="bg-gray-50 dark:bg-dark-hover">
+                <thead className="table-head">
                   <tr>
                     {['Nombre', 'Cédula', 'Teléfono', 'Saldo Pendiente', 'Límite', 'Estado', ''].map(h => (
                       <th key={h} className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase whitespace-nowrap">{h}</th>
@@ -340,7 +330,7 @@ const Creditos = () => {
                   {clientes.length === 0 ? (
                     <tr><td colSpan={7} className="px-4 py-12 text-center text-gray-500 dark:text-gray-400">No hay clientes registrados</td></tr>
                   ) : clientes.map(c => (
-                    <tr key={c.id} className="hover:bg-gray-50 dark:hover:bg-dark-hover">
+                    <tr key={c.id} className="hover:bg-primary-50 dark:hover:bg-dark-hover">
                       <td className="px-4 py-3 font-medium text-gray-900 dark:text-white">{c.nombre}</td>
                       <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{c.cedula || '—'}</td>
                       <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{c.telefono || '—'}</td>
@@ -386,12 +376,12 @@ const Creditos = () => {
               <span>{clientesPag.total} clientes</span>
               <div className="flex gap-2">
                 <button disabled={clientesPag.page === 1} onClick={() => cargarClientes(clientesPag.page - 1)}
-                  className="px-3 py-1 rounded border border-gray-300 dark:border-dark-border disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-dark-hover">
+                  className="px-3 py-1 rounded border border-gray-300 dark:border-dark-border disabled:opacity-40 hover:bg-primary-50 dark:hover:bg-dark-hover">
                   Anterior
                 </button>
                 <span className="px-3 py-1">Página {clientesPag.page} de {clientesPag.totalPages}</span>
                 <button disabled={clientesPag.page === clientesPag.totalPages} onClick={() => cargarClientes(clientesPag.page + 1)}
-                  className="px-3 py-1 rounded border border-gray-300 dark:border-dark-border disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-dark-hover">
+                  className="px-3 py-1 rounded border border-gray-300 dark:border-dark-border disabled:opacity-40 hover:bg-primary-50 dark:hover:bg-dark-hover">
                   Siguiente
                 </button>
               </div>

@@ -187,7 +187,7 @@ const ModalPago = ({ total, onPagar, onCancelar, procesando }) => {
                         setSearchCliente(cliente.nombre);
                         setClienteResultados([]);
                       }}
-                      className="w-full px-3 py-2 text-left hover:bg-gray-50 dark:hover:bg-dark-hover border-b last:border-0 border-gray-100 dark:border-dark-border"
+                      className="w-full px-3 py-2 text-left hover:bg-primary-50 dark:hover:bg-dark-hover border-b last:border-0 border-gray-100 dark:border-dark-border"
                     >
                       <p className="text-sm font-medium text-gray-900 dark:text-white">
                         {cliente.nombre}

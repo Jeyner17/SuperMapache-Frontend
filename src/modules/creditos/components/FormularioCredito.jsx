@@ -111,7 +111,7 @@ const FormularioCredito = ({ clienteInicial, onSubmit, onCancel }) => {
               <div className="absolute z-50 mt-1 w-full bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-lg shadow-lg max-h-48 overflow-y-auto">
                 {clientes.map(c => (
                   <button key={c.id} type="button" onClick={() => seleccionarCliente(c)}
-                    className="w-full px-4 py-2.5 text-left hover:bg-gray-50 dark:hover:bg-dark-hover border-b border-gray-100 dark:border-dark-border last:border-0">
+                    className="w-full px-4 py-2.5 text-left hover:bg-primary-50 dark:hover:bg-dark-hover border-b border-gray-100 dark:border-dark-border last:border-0">
                     <p className="font-medium text-gray-900 dark:text-white text-sm">{c.nombre}</p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
                       {c.cedula || 'Sin cédula'} · Saldo: {formatCurrency(c.saldo_pendiente)}

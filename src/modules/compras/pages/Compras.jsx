@@ -3,6 +3,8 @@ import { useNotification } from '../../../shared/hooks/useNotification';
 import compraService from '../services/compra.service';
 import proveedorService from '../../proveedores/services/proveedor.service';
 import Button from '../../../shared/components/UI/Button';
+import StatCard from '../../../shared/components/UI/StatCard';
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import Card from '../../../shared/components/UI/Card';
 import Modal from '../../../shared/components/UI/Modal';
 import Badge from '../../../shared/components/UI/Badge';
@@ -16,7 +18,8 @@ import {
   Clock,
   CheckCircle,
   XCircle,
-  Trash2
+  Trash2,
+  ShoppingBag
 } from 'lucide-react';
 import FormularioCompra from '../components/FormularioCompra';
 import DetallesCompra from '../components/DetallesCompra';
@@ -184,79 +187,23 @@ const Compras = () => {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
-            Compras
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Gestiona tus órdenes de compra y recepciones
-          </p>
-        </div>
-
-        <Button onClick={handleCrear} size="lg">
+      <PageHeader
+        icon={ShoppingBag}
+        title="Compras"
+        subtitle="Gestiona tus órdenes de compra y recepciones"
+      >
+        <Button variant="banner" onClick={handleCrear}>
           <Plus size={20} />
           Nueva Compra
         </Button>
-      </div>
+      </PageHeader>
 
       {/* Estadísticas */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Total Compras</p>
-              <p className="text-2xl font-bold text-gray-800 dark:text-white">
-                {pagination.total}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
-              <Package className="w-6 h-6 text-blue-600" />
-            </div>
-          </div>
-        </Card>
-
-        <Card className="p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Pendientes</p>
-              <p className="text-2xl font-bold text-orange-600">
-                {compras.filter(c => c.estado === 'pendiente' || c.estado === 'confirmada').length}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center">
-              <Clock className="w-6 h-6 text-orange-600" />
-            </div>
-          </div>
-        </Card>
-
-        <Card className="p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Recibidas</p>
-              <p className="text-2xl font-bold text-green-600">
-                {compras.filter(c => c.estado === 'recibida').length}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
-              <CheckCircle className="w-6 h-6 text-green-600" />
-            </div>
-          </div>
-        </Card>
-
-        <Card className="p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Monto Total</p>
-              <p className="text-2xl font-bold text-purple-600">
-                {formatCurrency(compras.reduce((sum, c) => sum + parseFloat(c.total), 0))}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center">
-              <DollarSign className="w-6 h-6 text-purple-600" />
-            </div>
-          </div>
-        </Card>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <StatCard icon={Package} tone="primary" label="Total Compras" value={pagination.total} />
+        <StatCard icon={Clock} tone="orange" label="Pendientes" value={compras.filter(c => c.estado === 'pendiente' || c.estado === 'confirmada').length} />
+        <StatCard icon={CheckCircle} tone="green" label="Recibidas" value={compras.filter(c => c.estado === 'recibida').length} />
+        <StatCard icon={DollarSign} tone="secondary" label="Monto Total" value={formatCurrency(compras.reduce((sum, c) => sum + parseFloat(c.total), 0))} />
       </div>
 
       {/* Filtros */}
@@ -322,10 +269,10 @@ const Compras = () => {
         </Card>
       ) : (
         <>
-          <Card>
+          <Card className="overflow-hidden">
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                <thead className="bg-gray-50 dark:bg-dark-hover">
+                <thead className="table-head">
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">
                       Número
@@ -352,7 +299,7 @@ const Compras = () => {
                 </thead>
                 <tbody className="bg-white dark:bg-dark-card divide-y divide-gray-200 dark:divide-gray-700">
                   {compras.map((compra) => (
-                    <tr key={compra.id} className="hover:bg-gray-50 dark:hover:bg-dark-hover">
+                    <tr key={compra.id} className="hover:bg-primary-50 dark:hover:bg-dark-hover">
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div>
                           <div className="font-medium text-gray-900 dark:text-white">

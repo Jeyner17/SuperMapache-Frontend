@@ -1,6 +1,8 @@
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { useConfiguracion } from '../../hooks/useConfiguracion';
+import { useTheme } from '../../hooks/useTheme';
+import CampanaAlertas from '../../../modules/alertas/components/CampanaAlertas';
 import {
   LayoutDashboard,
   Package,
@@ -19,6 +21,10 @@ import {
   Users,
   Zap,
   Settings,
+  Sun,
+  Moon,
+  LogOut,
+  PanelLeftClose,
   X
 } from 'lucide-react';
 
@@ -51,8 +57,9 @@ const menuItems = [
   { path: '/configuracion', icon: Settings,        label: 'Configuración',   roles: [ADMIN] },
 ];
 
-const Sidebar = ({ isOpen, onToggle }) => {
-  const { user }  = useAuth();
+const Sidebar = ({ isOpen, onToggle, isDesktop }) => {
+  const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const { config, logoSrc } = useConfiguracion();
 
   const rol = user?.rol || '';
@@ -76,12 +83,11 @@ const Sidebar = ({ isOpen, onToggle }) => {
           border-r border-gray-200 dark:border-dark-border
           transition-all duration-300 ease-in-out
           z-50
-          lg:w-64
-          ${isOpen ? 'w-64' : 'w-0'}
+          ${isOpen ? 'w-64' : 'w-0 invisible'}
           overflow-hidden
         `}
       >
-        <div className="flex flex-col h-full">
+        <div className="flex flex-col h-full w-64">
           {/* Header */}
           <div className="h-16 flex items-center justify-between px-4 border-b border-gray-200 dark:border-dark-border">
             <div className="flex items-center gap-3 min-w-0">
@@ -99,9 +105,11 @@ const Sidebar = ({ isOpen, onToggle }) => {
 
             <button
               onClick={onToggle}
-              className="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-hover transition-colors"
+              className="p-2 flex-shrink-0 rounded-lg hover:bg-primary-100 dark:hover:bg-dark-hover transition-colors text-gray-600 dark:text-gray-400"
+              title="Ocultar menú"
+              aria-label="Ocultar menú"
             >
-              <X size={20} className="text-gray-600 dark:text-gray-400" />
+              {isDesktop ? <PanelLeftClose size={20} /> : <X size={20} />}
             </button>
           </div>
 
@@ -139,15 +147,42 @@ const Sidebar = ({ isOpen, onToggle }) => {
             </div>
           </nav>
 
-          {/* Footer — muestra el rol activo */}
-          <div className="p-4 border-t border-gray-200 dark:border-dark-border">
+          {/* Footer — usuario, alertas, tema y cerrar sesión */}
+          <div className="p-3 border-t border-gray-200 dark:border-dark-border space-y-2">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 flex-shrink-0 brand-gradient rounded-full flex items-center justify-center text-white font-semibold">
+                {user?.nombre?.charAt(0).toUpperCase()}
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-gray-800 dark:text-white truncate" title={user?.nombre}>
+                  {user?.nombre}
+                </p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 capitalize truncate">
+                  {rol.replace('_', ' ')}
+                </p>
+              </div>
+            </div>
+
             <div className="flex items-center justify-between">
-              <span className="text-xs text-gray-500 dark:text-gray-400">v1.0.0</span>
-              {rol && (
-                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 capitalize">
-                  {rol}
-                </span>
-              )}
+              <span className="text-xs text-gray-500 dark:text-gray-400 pl-1">v1.0.0</span>
+              <div className="flex items-center gap-1">
+                {/* En móvil la campana está en la barra superior */}
+                {isDesktop && <CampanaAlertas enMenu />}
+                <button
+                  onClick={toggleTheme}
+                  className="p-2 rounded-lg hover:bg-primary-100 dark:hover:bg-dark-hover transition-colors text-primary-700 dark:text-primary-300"
+                  title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
+                >
+                  {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+                </button>
+                <button
+                  onClick={logout}
+                  className="p-2 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors"
+                  title="Cerrar sesión"
+                >
+                  <LogOut size={20} className="text-red-600" />
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -94,7 +94,7 @@ const ModalResetPassword = ({ empleado, onConfirm, onCancel }) => {
             type="button"
             onClick={() => setShowPwd(p => !p)}
             title={showPwd ? 'Ocultar' : 'Mostrar'}
-            className="p-2.5 rounded-lg border border-gray-200 dark:border-dark-border hover:bg-gray-100 dark:hover:bg-dark-hover text-gray-500 dark:text-gray-400 transition-colors"
+            className="p-2.5 rounded-lg border border-gray-200 dark:border-dark-border hover:bg-primary-100 dark:hover:bg-dark-hover text-gray-500 dark:text-gray-400 transition-colors"
           >
             {showPwd ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
@@ -104,7 +104,7 @@ const ModalResetPassword = ({ empleado, onConfirm, onCancel }) => {
             type="button"
             onClick={handleRegenerar}
             title="Generar nueva contraseña"
-            className="p-2.5 rounded-lg border border-gray-200 dark:border-dark-border hover:bg-gray-100 dark:hover:bg-dark-hover text-gray-500 dark:text-gray-400 transition-colors"
+            className="p-2.5 rounded-lg border border-gray-200 dark:border-dark-border hover:bg-primary-100 dark:hover:bg-dark-hover text-gray-500 dark:text-gray-400 transition-colors"
           >
             <RefreshCw size={18} />
           </button>
@@ -147,7 +147,7 @@ const ModalResetPassword = ({ empleado, onConfirm, onCancel }) => {
           type="button"
           onClick={onCancel}
           disabled={loading}
-          className="flex-1 px-4 py-2.5 rounded-lg border border-gray-300 dark:border-dark-border text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-dark-hover transition-colors disabled:opacity-50"
+          className="flex-1 px-4 py-2.5 rounded-lg border border-gray-300 dark:border-dark-border text-gray-700 dark:text-gray-300 font-medium hover:bg-primary-50 dark:hover:bg-dark-hover transition-colors disabled:opacity-50"
         >
           Cancelar
         </button>

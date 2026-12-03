@@ -318,7 +318,7 @@ const ImportarProductos = ({ isOpen, onClose, onImportado }) => {
 
           <div className="max-h-[45vh] overflow-y-auto rounded-lg border border-gray-200 dark:border-dark-border">
             <table className="w-full text-sm">
-              <thead className="sticky top-0 bg-gray-50 dark:bg-dark-hover text-left text-gray-600 dark:text-gray-400">
+              <thead className="sticky top-0 table-head text-left">
                 <tr>
                   <th className="px-3 py-2 w-14">Fila</th>
                   <th className="px-3 py-2">Producto</th>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BarChart3, DollarSign, Package, CreditCard, Filter } from 'lucide-react';
 import Button from '../../../shared/components/UI/Button';
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import Card from '../../../shared/components/UI/Card';
 import TabVentas     from '../components/TabVentas';
 import TabFinanciero from '../components/TabFinanciero';
@@ -52,10 +53,11 @@ const Reportes = () => {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Reportes</h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Análisis y estadísticas del negocio</p>
-      </div>
+      <PageHeader
+        icon={BarChart3}
+        title="Reportes"
+        subtitle="Análisis y estadísticas del negocio"
+      />
 
       {/* Filtros */}
       <Card className="p-4">
@@ -94,7 +96,7 @@ const Reportes = () => {
             <button key={id} onClick={() => setActiveTab(id)}
               className={`flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
                 activeTab === id
-                  ? 'border-indigo-500 text-indigo-600 dark:text-indigo-400'
+                  ? 'border-primary-500 text-primary-600 dark:text-primary-400'
                   : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
               }`}>
               <Icon className="w-4 h-4" />

@@ -198,7 +198,7 @@ const EtiquetasModal = ({ isOpen, onClose, productosIniciales = [], puedeGenerar
                     key={p.id}
                     type="button"
                     onClick={() => agregar(p)}
-                    className="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-hover flex justify-between gap-2"
+                    className="w-full text-left px-4 py-2 hover:bg-primary-100 dark:hover:bg-dark-hover flex justify-between gap-2"
                   >
                     <span className="truncate text-gray-900 dark:text-white">{p.nombre}</span>
                     <span className="text-xs text-gray-500 font-mono shrink-0">{p.codigoBarras || 'sin código'}</span>
@@ -236,7 +236,7 @@ const EtiquetasModal = ({ isOpen, onClose, productosIniciales = [], puedeGenerar
 
                 {producto.codigoBarras ? (
                   <div className="flex items-center gap-1" title="Copias">
-                    <button type="button" onClick={() => cambiarCopias(producto.id, copias - 1)} className="p-1.5 rounded hover:bg-gray-100 dark:hover:bg-dark-hover"><Minus size={14} /></button>
+                    <button type="button" onClick={() => cambiarCopias(producto.id, copias - 1)} className="p-1.5 rounded hover:bg-primary-100 dark:hover:bg-dark-hover"><Minus size={14} /></button>
                     <input
                       type="number"
                       min={1}
@@ -245,7 +245,7 @@ const EtiquetasModal = ({ isOpen, onClose, productosIniciales = [], puedeGenerar
                       onChange={(e) => cambiarCopias(producto.id, e.target.value)}
                       className="w-14 text-center rounded border border-gray-300 dark:border-dark-border bg-white dark:bg-dark-bg text-gray-900 dark:text-white py-1"
                     />
-                    <button type="button" onClick={() => cambiarCopias(producto.id, copias + 1)} className="p-1.5 rounded hover:bg-gray-100 dark:hover:bg-dark-hover"><Plus size={14} /></button>
+                    <button type="button" onClick={() => cambiarCopias(producto.id, copias + 1)} className="p-1.5 rounded hover:bg-primary-100 dark:hover:bg-dark-hover"><Plus size={14} /></button>
                   </div>
                 ) : puedeGenerar ? (
                   <Button size="sm" icon={<Barcode size={14} />} loading={generando === producto.id} onClick={() => generarUno(producto)}>

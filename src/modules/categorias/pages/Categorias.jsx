@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNotification } from '../../../shared/hooks/useNotification';
 import categoriaService from '../services/categoria.service';
 import Button from '../../../shared/components/UI/Button';
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import Card from '../../../shared/components/UI/Card';
 import Modal from '../../../shared/components/UI/Modal';
 import Badge from '../../../shared/components/UI/Badge';
@@ -14,7 +15,8 @@ import {
   Eye,
   LayoutGrid,
   List,
-  AlertTriangle
+  AlertTriangle,
+  Tag
 } from 'lucide-react';
 import FormularioCategoria from '../components/FormularioCategoria';
 
@@ -119,21 +121,16 @@ const [searchTerm, setSearchTerm] = useState('');
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
-            Categorías
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Organiza tus productos por categorías
-          </p>
-        </div>
-
-        <Button onClick={handleCreate} size="lg">
+      <PageHeader
+        icon={Tag}
+        title="Categorías"
+        subtitle="Organiza tus productos por categorías"
+      >
+        <Button variant="banner" onClick={handleCreate}>
           <Plus size={20} />
           Nueva Categoría
         </Button>
-      </div>
+      </PageHeader>
 
       {/* Barra de herramientas */}
       <Card className="p-4">
@@ -287,7 +284,7 @@ const [searchTerm, setSearchTerm] = useState('');
             <button
               onClick={handleDeleteCancel}
               disabled={deleting}
-              className="flex-1 px-4 py-2.5 rounded-lg border border-gray-300 dark:border-dark-border text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-dark-hover transition-colors disabled:opacity-50"
+              className="flex-1 px-4 py-2.5 rounded-lg border border-gray-300 dark:border-dark-border text-gray-700 dark:text-gray-300 font-medium hover:bg-primary-50 dark:hover:bg-dark-hover transition-colors disabled:opacity-50"
             >
               Cancelar
             </button>
@@ -317,34 +314,39 @@ const [searchTerm, setSearchTerm] = useState('');
 
 // Componente de tarjeta (vista grid)
 const CategoriaCard = ({ categoria, onEdit, onDelete, onView }) => {
+  const color = categoria.color || '#6366f1';
   return (
-    <Card className="p-6 hover:shadow-lg transition-all">
-      <div className="flex items-start justify-between mb-4">
+    <Card className="overflow-hidden hover:shadow-lg hover:-translate-y-0.5 flex flex-col">
+      {/* Franja con el color de la categoría */}
+      <div
+        className="flex items-center justify-between px-5 py-4"
+        style={{ backgroundImage: `linear-gradient(120deg, ${color}40, ${color}14)` }}
+      >
         <div
-          className="w-12 h-12 rounded-lg flex items-center justify-center"
-          style={{ backgroundColor: categoria.color + '20' }}
+          className="w-12 h-12 rounded-xl flex items-center justify-center shadow-sm"
+          style={{ backgroundColor: color }}
         >
-          <Package size={24} style={{ color: categoria.color }} />
+          <Package size={24} className="text-white" />
         </div>
         
-        <div className="flex gap-2">
+        <div className="flex gap-1">
           <button
             onClick={() => onView(categoria)}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-dark-hover rounded-lg transition-colors"
+            className="p-2 hover:bg-primary-100 dark:hover:bg-dark-hover rounded-lg transition-colors"
             title="Ver detalle"
           >
             <Eye size={18} className="text-gray-600 dark:text-gray-400" />
           </button>
           <button
             onClick={() => onEdit(categoria)}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-dark-hover rounded-lg transition-colors"
+            className="p-2 hover:bg-primary-100 dark:hover:bg-dark-hover rounded-lg transition-colors"
             title="Editar"
           >
             <Edit size={18} className="text-blue-600 dark:text-blue-400" />
           </button>
           <button
             onClick={() => onDelete(categoria)}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-dark-hover rounded-lg transition-colors"
+            className="p-2 hover:bg-primary-100 dark:hover:bg-dark-hover rounded-lg transition-colors"
             title="Eliminar"
           >
             <Trash2 size={18} className="text-red-600 dark:text-red-400" />
@@ -352,24 +354,26 @@ const CategoriaCard = ({ categoria, onEdit, onDelete, onView }) => {
         </div>
       </div>
 
-      <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-2">
-        {categoria.nombre}
-      </h3>
+      <div className="p-5 flex flex-col flex-1">
+        <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-2">
+          {categoria.nombre}
+        </h3>
 
-      {categoria.descripcion && (
-        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
-          {categoria.descripcion}
-        </p>
-      )}
+        {categoria.descripcion && (
+          <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
+            {categoria.descripcion}
+          </p>
+        )}
 
-      <div className="flex items-center justify-between">
-        <Badge variant="primary">
-          {categoria.productos?.length || 0} productos
-        </Badge>
+        <div className="flex items-center justify-between mt-auto">
+          <Badge variant="primary">
+            {categoria.productos?.length || 0} productos
+          </Badge>
 
-        <Badge variant={categoria.activo ? 'success' : 'danger'}>
-          {categoria.activo ? 'Activa' : 'Inactiva'}
-        </Badge>
+          <Badge variant={categoria.activo ? 'success' : 'danger'}>
+            {categoria.activo ? 'Activa' : 'Inactiva'}
+          </Badge>
+        </div>
       </div>
     </Card>
   );
@@ -378,14 +382,14 @@ const CategoriaCard = ({ categoria, onEdit, onDelete, onView }) => {
 // Componente de lista (vista list)
 const CategoriaListItem = ({ categoria, onEdit, onDelete, onView }) => {
   return (
-    <div className="p-4 hover:bg-gray-50 dark:hover:bg-dark-hover transition-colors">
+    <div className="p-4 hover:bg-primary-50 dark:hover:bg-dark-hover transition-colors">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4 flex-1">
           <div
             className="w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0"
-            style={{ backgroundColor: categoria.color + '20' }}
+            style={{ backgroundColor: categoria.color || '#6366f1' }}
           >
-            <Package size={24} style={{ color: categoria.color }} />
+            <Package size={24} className="text-white" />
           </div>
 
           <div className="flex-1 min-w-0">
@@ -415,21 +419,21 @@ const CategoriaListItem = ({ categoria, onEdit, onDelete, onView }) => {
         <div className="flex gap-2 ml-4">
           <button
             onClick={() => onView(categoria)}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-dark-hover rounded-lg transition-colors"
+            className="p-2 hover:bg-primary-100 dark:hover:bg-dark-hover rounded-lg transition-colors"
             title="Ver detalle"
           >
             <Eye size={18} className="text-gray-600 dark:text-gray-400" />
           </button>
           <button
             onClick={() => onEdit(categoria)}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-dark-hover rounded-lg transition-colors"
+            className="p-2 hover:bg-primary-100 dark:hover:bg-dark-hover rounded-lg transition-colors"
             title="Editar"
           >
             <Edit size={18} className="text-blue-600 dark:text-blue-400" />
           </button>
           <button
             onClick={() => onDelete(categoria)}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-dark-hover rounded-lg transition-colors"
+            className="p-2 hover:bg-primary-100 dark:hover:bg-dark-hover rounded-lg transition-colors"
             title="Eliminar"
           >
             <Trash2 size={18} className="text-red-600 dark:text-red-400" />

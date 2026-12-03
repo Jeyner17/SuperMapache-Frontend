@@ -537,8 +537,8 @@ const HistorialVentas = () => {
             {/* ── Tabla — solo desktop ── */}
             <div className="hidden sm:block overflow-x-auto flex-1">
               <table className="w-full text-sm">
-                <thead className="sticky top-0 z-10">
-                  <tr className="bg-gray-50 dark:bg-dark-hover border-b border-gray-200 dark:border-dark-border">
+                <thead className="sticky top-0 z-10 table-head">
+                  <tr>
                     {['N° Venta', 'Fecha', 'Cliente', 'Vendedor', 'Método', 'Estado', 'Total', 'Comprobante']
                       .map((col, i) => (
                         <th
@@ -554,7 +554,7 @@ const HistorialVentas = () => {
                 </thead>
                 <tbody className="divide-y divide-gray-100 dark:divide-dark-border">
                   {ventas.map(venta => (
-                    <tr key={venta.id} className="hover:bg-gray-50 dark:hover:bg-dark-hover/60 transition-colors">
+                    <tr key={venta.id} className="hover:bg-primary-50 dark:hover:bg-dark-hover/60 transition-colors">
                       <td className="px-4 py-3">
                         <span className="font-mono text-xs bg-gray-100 dark:bg-dark-hover px-2 py-0.5 rounded text-gray-700 dark:text-gray-300">
                           {venta.numeroVenta}
@@ -602,7 +602,7 @@ const HistorialVentas = () => {
             {/* ── Tarjetas — solo móvil ── */}
             <div className="sm:hidden divide-y divide-gray-100 dark:divide-dark-border overflow-y-auto flex-1">
               {ventas.map(venta => (
-                <div key={venta.id} className="p-4 hover:bg-gray-50 dark:hover:bg-dark-hover/40 transition-colors">
+                <div key={venta.id} className="p-4 hover:bg-primary-50 dark:hover:bg-dark-hover/40 transition-colors">
                   {/* Fila superior: N° venta + Total */}
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <span className="font-mono text-xs bg-gray-100 dark:bg-dark-hover px-2 py-1 rounded text-gray-700 dark:text-gray-300 leading-tight">
@@ -730,7 +730,7 @@ const BtnPagina = ({ children, activo = false, disabled = false, onClick }) => (
     className={`min-w-[32px] h-8 px-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
       activo
         ? 'bg-primary-600 text-white'
-        : 'border border-gray-200 dark:border-dark-border hover:bg-gray-50 dark:hover:bg-dark-hover text-gray-700 dark:text-gray-300'
+        : 'border border-gray-200 dark:border-dark-border hover:bg-primary-50 dark:hover:bg-dark-hover text-gray-700 dark:text-gray-300'
     }`}
   >
     {children}

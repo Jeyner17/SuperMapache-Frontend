@@ -4,6 +4,8 @@ import { useAuth } from '../../../shared/hooks/useAuth';
 import productoService from '../services/producto.service';
 import categoriaService from '../../categorias/services/categoria.service';
 import Button from '../../../shared/components/UI/Button';
+import StatCard from '../../../shared/components/UI/StatCard';
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import Card from '../../../shared/components/UI/Card';
 import Modal from '../../../shared/components/UI/Modal';
 import Badge from '../../../shared/components/UI/Badge';
@@ -53,7 +55,7 @@ const Productos = () => {
   const [verificacion, setVerificacion] = useState(null);
   const [pagination, setPagination] = useState({
     page: 1,
-    limit: 12,
+    limit: 15, // 3 filas de 5
     total: 0,
     totalPages: 0
   });
@@ -230,91 +232,33 @@ const Productos = () => {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
-            Productos
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Gestiona el catálogo de productos de tu tienda
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => setEtiquetasDe([])} size="lg">
-            <Barcode size={20} />
-            Etiquetas
+      <PageHeader
+        icon={Package}
+        title="Productos"
+        subtitle="Gestiona el catálogo de productos de tu tienda"
+      >
+        <Button variant="bannerOutline" onClick={() => setEtiquetasDe([])}>
+          <Barcode size={20} />
+          Etiquetas
+        </Button>
+        {puedeImportar && (
+          <Button variant="bannerOutline" onClick={() => setImportando(true)}>
+            <FileSpreadsheet size={20} />
+            Carga masiva
           </Button>
-          {puedeImportar && (
-            <Button variant="outline" onClick={() => setImportando(true)} size="lg">
-              <FileSpreadsheet size={20} />
-              Carga masiva
-            </Button>
-          )}
-          <Button onClick={handleCreate} size="lg">
-            <Plus size={20} />
-            Nuevo Producto
-          </Button>
-        </div>
-      </div>
+        )}
+        <Button variant="banner" onClick={handleCreate}>
+          <Plus size={20} />
+          Nuevo Producto
+        </Button>
+      </PageHeader>
 
       {/* Estadísticas rápidas */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Total Productos</p>
-              <p className="text-2xl font-bold text-gray-800 dark:text-white">
-                {stats.activos + stats.inactivos}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
-              <Package className="w-6 h-6 text-blue-600" />
-            </div>
-          </div>
-        </Card>
-
-        <Card className="p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Categorías</p>
-              <p className="text-2xl font-bold text-gray-800 dark:text-white">
-                {categorias.length}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
-              <BarChart3 className="w-6 h-6 text-green-600" />
-            </div>
-          </div>
-        </Card>
-
-        <Card className="p-4 cursor-pointer" onClick={() => handleFiltroActivo('true')}>
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Activos</p>
-              <p className="text-2xl font-bold text-gray-800 dark:text-white">
-                {stats.activos}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
-              <CheckCircle className="w-6 h-6 text-green-600" />
-            </div>
-          </div>
-        </Card>
-
-        <Card className="p-4 cursor-pointer" onClick={() => handleFiltroActivo('false')}>
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Inactivos</p>
-              <p className="text-2xl font-bold text-gray-800 dark:text-white">
-                {stats.inactivos}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center">
-              <XCircle className="w-6 h-6 text-orange-600" />
-            </div>
-          </div>
-        </Card>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <StatCard icon={Package} tone="primary" label="Total Productos" value={stats.activos + stats.inactivos} />
+        <StatCard icon={BarChart3} tone="secondary" label="Categorías" value={categorias.length} />
+        <StatCard icon={CheckCircle} tone="green" label="Activos" value={stats.activos} onClick={() => handleFiltroActivo('true')} />
+        <StatCard icon={XCircle} tone="orange" label="Inactivos" value={stats.inactivos} onClick={() => handleFiltroActivo('false')} />
       </div>
 
       {/* Filtros */}
@@ -389,7 +333,7 @@ const Productos = () => {
         </Card>
       ) : (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 min-[1360px]:grid-cols-5 gap-4">
             {productos.map((producto) => (
               <ProductoCard
                 key={producto.id}
@@ -407,12 +351,12 @@ const Productos = () => {
           {/* Paginación */}
           {pagination.totalPages > 1 && (
             <Card className="p-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
                 <p className="text-sm text-gray-600 dark:text-gray-400">
                   Mostrando {((pagination.page - 1) * pagination.limit) + 1} - {Math.min(pagination.page * pagination.limit, pagination.total)} de {pagination.total} productos
                 </p>
 
-                <div className="flex gap-2">
+                <div className="flex flex-wrap justify-center gap-2">
                   <Button
                     variant="secondary"
                     onClick={() => handlePageChange(pagination.page - 1)}
@@ -583,7 +527,7 @@ const Productos = () => {
             <button
               onClick={handleDeleteCancel}
               disabled={deleting}
-              className="flex-1 px-4 py-2.5 rounded-lg border border-gray-300 dark:border-dark-border text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-dark-hover transition-colors disabled:opacity-50"
+              className="flex-1 px-4 py-2.5 rounded-lg border border-gray-300 dark:border-dark-border text-gray-700 dark:text-gray-300 font-medium hover:bg-primary-50 dark:hover:bg-dark-hover transition-colors disabled:opacity-50"
             >
               {verificacion && !verificacion.puedeEliminar ? 'Entendido' : 'Cancelar'}
             </button>
@@ -618,11 +562,15 @@ const ProductoCard = ({ producto, onEdit, onDelete, onView, onReactivate, onEtiq
   const margen = parseFloat(producto.margenGanancia) || 0;
 
   return (
-    <Card className={`overflow-hidden hover:shadow-lg transition-all ${!producto.activo ? 'opacity-60' : ''}`}>
-      {/* Imagen */}
-      <div className="relative h-48 bg-gray-100 dark:bg-gray-800">
+    <Card className={`overflow-hidden flex flex-col hover:shadow-lg transition-all ${!producto.activo ? 'opacity-60' : ''}`}>
+      {/* Imagen: fondo blanco (también en modo oscuro) para que las fotos con fondo blanco se integren */}
+      <div className={`relative h-36 border-b border-primary-200 dark:border-dark-border ${
+        producto.imagen
+          ? 'bg-white'
+          : 'bg-gradient-to-br from-primary-100 to-secondary-100 dark:from-primary-900/30 dark:to-secondary-900/30'
+      }`}>
         {producto.imagen ? (
-          <div className="w-full h-full flex items-center justify-center pt-10">
+          <div className="w-full h-full flex items-center justify-center pt-8 pb-1">
             <img
               src={`${STORAGE_URL}${producto.imagen}`}
               alt={producto.nombre}
@@ -631,7 +579,7 @@ const ProductoCard = ({ producto, onEdit, onDelete, onView, onReactivate, onEtiq
           </div>
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-            <Package size={64} className="text-gray-400" />
+            <Package size={48} className="text-primary-300 dark:text-primary-400/60" />
           </div>
         )}
 
@@ -647,26 +595,22 @@ const ProductoCard = ({ producto, onEdit, onDelete, onView, onReactivate, onEtiq
         {/* Badge de caducidad */}
         {producto.requiereCaducidad && (
           <div className="absolute top-2 right-2">
-            <Badge variant="warning" size="sm">
+            <span className="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 shadow-sm dark:bg-gray-900 dark:text-yellow-300">
               Caducidad
-            </Badge>
+            </span>
           </div>
         )}
 
         {/* Badge de categoría */}
         <div className="absolute top-2 left-2">
-          <Badge
-            variant="primary"
-            size="sm"
-            className="backdrop-blur-sm bg-white/90 dark:bg-gray-900/90"
-          >
+          <span className="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800 shadow-sm dark:bg-gray-900 dark:text-primary-300">
             {producto.categoria?.nombre}
-          </Badge>
+          </span>
         </div>
       </div>
 
       {/* Contenido */}
-      <div className="p-4">
+      <div className="p-3 flex-1 flex flex-col">
         <h3 className="font-semibold text-gray-800 dark:text-white mb-1 truncate">
           {producto.nombre}
         </h3>
@@ -709,48 +653,50 @@ const ProductoCard = ({ producto, onEdit, onDelete, onView, onReactivate, onEtiq
           )}
         </div>
 
-        {/* Botones */}
-        <div className="flex gap-2">
-          <button
-            onClick={() => onView(producto)}
-            className="flex-1 py-2 px-3 bg-gray-100 hover:bg-gray-200 dark:bg-dark-hover dark:hover:bg-gray-700 rounded-lg transition-colors flex items-center justify-center gap-2 text-gray-700 dark:text-gray-300"
-          >
-            <Eye size={16} />
-            <span className="text-sm">Ver</span>
-          </button>
-          <button
-            onClick={() => onEdit(producto)}
-            className="flex-1 py-2 px-3 bg-blue-100 hover:bg-blue-200 dark:bg-blue-900/30 dark:hover:bg-blue-900/50 rounded-lg transition-colors flex items-center justify-center gap-2 text-blue-700 dark:text-blue-400"
-          >
-            <Edit size={16} />
-            <span className="text-sm">Editar</span>
-          </button>
-          <button
-            onClick={() => onEtiqueta(producto)}
-            className="py-2 px-3 bg-gray-100 hover:bg-gray-200 dark:bg-dark-hover dark:hover:bg-gray-700 rounded-lg transition-colors flex items-center justify-center text-gray-700 dark:text-gray-300"
-            title={producto.codigoBarras ? 'Imprimir etiqueta' : 'Generar código de barras'}
-          >
-            <Barcode size={16} />
-          </button>
-          {producto.activo ? (
+        {/* Botones: siempre en una fila; si la tarjeta es angosta, "Ver" y "Editar" van sin icono */}
+        <div className="mt-auto [container-type:inline-size]">
+          <div className="flex gap-1.5">
             <button
-              onClick={() => onDelete(producto)}
-              className="py-2 px-3 bg-red-100 hover:bg-red-200 dark:bg-red-900/30 dark:hover:bg-red-900/50 rounded-lg transition-colors flex items-center justify-center text-red-700 dark:text-red-400"
-              title="Desactivar producto"
+              onClick={() => onView(producto)}
+              className="flex-1 py-2 px-1.5 bg-primary-100 hover:bg-primary-200 dark:bg-dark-hover dark:hover:bg-gray-700 rounded-lg transition-colors flex items-center justify-center gap-1 text-primary-800 dark:text-gray-300"
             >
-              <XCircle size={16} />
+              <Eye size={16} className="hidden [@container(min-width:210px)]:block" />
+              <span className="text-sm">Ver</span>
             </button>
-          ) : (
             <button
-              onClick={() => onReactivate(producto)}
-              disabled={reactivando}
-              className="py-2 px-3 bg-green-100 hover:bg-green-200 dark:bg-green-900/30 dark:hover:bg-green-900/50 rounded-lg transition-colors flex items-center justify-center gap-1 text-green-700 dark:text-green-400 disabled:opacity-50"
-              title="Reactivar producto"
+              onClick={() => onEdit(producto)}
+              className="flex-1 py-2 px-1.5 bg-blue-100 hover:bg-blue-200 dark:bg-blue-900/30 dark:hover:bg-blue-900/50 rounded-lg transition-colors flex items-center justify-center gap-1 text-blue-700 dark:text-blue-400"
             >
-              <CheckCircle size={16} />
-              <span className="text-xs">Activar</span>
+              <Edit size={16} className="hidden [@container(min-width:210px)]:block" />
+              <span className="text-sm">Editar</span>
             </button>
-          )}
+            <button
+              onClick={() => onEtiqueta(producto)}
+              className="flex-shrink-0 py-2 px-2 [@container(min-width:240px)]:px-3 bg-gray-100 hover:bg-gray-200 dark:bg-dark-hover dark:hover:bg-gray-700 rounded-lg transition-colors flex items-center justify-center text-gray-700 dark:text-gray-300"
+              title={producto.codigoBarras ? 'Imprimir etiqueta' : 'Generar código de barras'}
+            >
+              <Barcode size={16} />
+            </button>
+            {producto.activo ? (
+              <button
+                onClick={() => onDelete(producto)}
+                className="flex-shrink-0 py-2 px-2 [@container(min-width:240px)]:px-3 bg-red-100 hover:bg-red-200 dark:bg-red-900/30 dark:hover:bg-red-900/50 rounded-lg transition-colors flex items-center justify-center text-red-700 dark:text-red-400"
+                title="Desactivar producto"
+              >
+                <XCircle size={16} />
+              </button>
+            ) : (
+              <button
+                onClick={() => onReactivate(producto)}
+                disabled={reactivando}
+                className="flex-shrink-0 py-2 px-2 [@container(min-width:240px)]:px-3 bg-green-100 hover:bg-green-200 dark:bg-green-900/30 dark:hover:bg-green-900/50 rounded-lg transition-colors flex items-center justify-center gap-1 text-green-700 dark:text-green-400 disabled:opacity-50"
+                title="Reactivar producto"
+              >
+                <CheckCircle size={16} />
+                <span className="text-xs hidden [@container(min-width:290px)]:inline">Activar</span>
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </Card>

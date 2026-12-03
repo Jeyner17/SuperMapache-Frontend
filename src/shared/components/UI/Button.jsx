@@ -14,11 +14,14 @@ const Button = ({
 
   const variants = {
     primary: 'bg-primary-600 hover:bg-primary-700 text-white shadow-lg shadow-primary-500/30',
-    secondary: 'bg-gray-200 hover:bg-gray-300 text-gray-800 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-white',
+    secondary: 'bg-primary-100 hover:bg-primary-200 text-primary-800 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-white',
     danger: 'bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-500/30',
     success: 'bg-green-600 hover:bg-green-700 text-white shadow-lg shadow-green-500/30',
-    outline: 'border-2 border-primary-600 text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/20',
-    ghost: 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300',
+    outline: 'border-2 border-primary-600 text-primary-600 dark:text-primary-300 hover:bg-primary-50 dark:hover:bg-primary-900/20',
+    // Para usar sobre PageHeader
+    banner: 'bg-white hover:bg-primary-50 text-primary-700 shadow-md dark:bg-primary-600 dark:hover:bg-primary-700 dark:text-white',
+    bannerOutline: 'bg-white/15 hover:bg-white/25 text-white border border-white/40 dark:bg-dark-hover dark:hover:bg-dark-border dark:border-dark-border',
+    ghost: 'hover:bg-primary-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300',
   };
 
   const sizes = {

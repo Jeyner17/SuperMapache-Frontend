@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Card from '../../../shared/components/UI/Card';
+import StatCard from '../../../shared/components/UI/StatCard';
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import Button from '../../../shared/components/UI/Button';
 import Badge from '../../../shared/components/UI/Badge';
 import Loading from '../../../shared/components/UI/Loading';
@@ -104,43 +106,31 @@ const Alertas = () => {
   };
 
   const tarjetasResumen = resumen ? [
-    { label: 'Sin leer',      value: resumen.noLeidas, color: 'text-primary-600',                      icon: Bell },
-    { label: 'Críticas',      value: resumen.criticas, color: 'text-red-600',                           icon: AlertTriangle },
-    { label: 'Altas',         value: resumen.altas,    color: 'text-orange-600',                        icon: AlertTriangle },
-    { label: 'Total activas', value: resumen.total,    color: 'text-gray-700 dark:text-gray-300',       icon: Bell },
+    { label: 'Sin leer',      value: resumen.noLeidas, tone: 'primary', icon: Bell },
+    { label: 'Críticas',      value: resumen.criticas, tone: 'red', icon: AlertTriangle },
+    { label: 'Altas',         value: resumen.altas,    tone: 'orange', icon: AlertTriangle },
+    { label: 'Total activas', value: resumen.total,    tone: 'secondary', icon: Bell },
   ] : [];
 
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Alertas</h1>
-          <p className="text-gray-500 dark:text-gray-400 text-sm">Notificaciones automáticas del sistema</p>
-        </div>
-        <div className="flex gap-2">
-          {user?.rol === 'admin' && (
-            <Button onClick={handleGenerar} loading={generando}>
-              <RefreshCw size={16} className="mr-1.5" /> Generar ahora
-            </Button>
-          )}
-        </div>
-      </div>
+      <PageHeader
+        icon={Bell}
+        title="Alertas"
+        subtitle="Notificaciones automáticas del sistema"
+      >
+        {user?.rol === 'admin' && (
+          <Button variant="banner" onClick={handleGenerar} loading={generando}>
+            <RefreshCw size={16} className="mr-1.5" /> Generar ahora
+          </Button>
+        )}
+      </PageHeader>
 
       {/* Resumen */}
       {resumen && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {tarjetasResumen.map(({ label, value, color, icon: Icon }) => (
-            <Card key={label} className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">{label}</p>
-                  <p className={`text-2xl font-bold ${color}`}>{value}</p>
-                </div>
-                <Icon size={24} className={`${color} opacity-60`} />
-              </div>
-            </Card>
-          ))}
+          {tarjetasResumen.map((t) => <StatCard key={t.label} {...t} />)}
         </div>
       )}
 
@@ -245,12 +235,12 @@ const Alertas = () => {
             <span>{pagination.total} alertas</span>
             <div className="flex gap-2">
               <button disabled={pagination.page === 1} onClick={() => cargar(pagination.page - 1)}
-                className="px-3 py-1 rounded border border-gray-300 dark:border-dark-border disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-dark-hover">
+                className="px-3 py-1 rounded border border-gray-300 dark:border-dark-border disabled:opacity-40 hover:bg-primary-50 dark:hover:bg-dark-hover">
                 Anterior
               </button>
               <span className="px-3 py-1">Página {pagination.page} de {pagination.totalPages}</span>
               <button disabled={pagination.page === pagination.totalPages} onClick={() => cargar(pagination.page + 1)}
-                className="px-3 py-1 rounded border border-gray-300 dark:border-dark-border disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-dark-hover">
+                className="px-3 py-1 rounded border border-gray-300 dark:border-dark-border disabled:opacity-40 hover:bg-primary-50 dark:hover:bg-dark-hover">
                 Siguiente
               </button>
             </div>

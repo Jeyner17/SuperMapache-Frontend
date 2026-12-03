@@ -3,6 +3,8 @@ import { useNotification } from '../../../shared/hooks/useNotification';
 import inventarioService from '../services/inventario.service';
 import categoriaService from '../../categorias/services/categoria.service';
 import Button from '../../../shared/components/UI/Button';
+import StatCard from '../../../shared/components/UI/StatCard';
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import Card from '../../../shared/components/UI/Card';
 import Modal from '../../../shared/components/UI/Modal';
 import Badge from '../../../shared/components/UI/Badge';
@@ -21,7 +23,8 @@ import {
     AlertCircle,
     CheckCircle,
     XCircle,
-    Clock
+    Clock,
+    Warehouse
 } from 'lucide-react';
 import FormularioLote from '../components/FormularioLote';
 import FormularioAjuste from '../components/FormularioAjuste';
@@ -189,85 +192,27 @@ const Inventario = () => {
     return (
         <div className="space-y-6 animate-fade-in">
             {/* Header */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div>
-                    <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
-                        Inventario
-                    </h1>
-                    <p className="text-gray-600 dark:text-gray-400 mt-1">
-                        Control de stock con lotes y fechas de caducidad
-                    </p>
-                </div>
-
-                <div className="flex gap-2">
-                    <Button onClick={handleVerificarEstados} variant="secondary">
-                        <RefreshCw size={20} />
-                        Verificar Estados
-                    </Button>
-                    <Button onClick={handleCrearLote} size="lg">
-                        <Plus size={20} />
-                        Nuevo Lote
-                    </Button>
-                </div>
-            </div>
+            <PageHeader
+              icon={Warehouse}
+              title="Inventario"
+              subtitle="Control de stock con lotes y fechas de caducidad"
+            >
+                  <Button onClick={handleVerificarEstados} variant="bannerOutline">
+                      <RefreshCw size={20} />
+                      Verificar Estados
+                  </Button>
+                  <Button variant="banner" onClick={handleCrearLote}>
+                      <Plus size={20} />
+                      Nuevo Lote
+                  </Button>
+            </PageHeader>
 
             {/* Estadísticas */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <Card className="p-4">
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">Productos</p>
-                            <p className="text-2xl font-bold text-gray-800 dark:text-white">
-                                {stats.total_productos}
-                            </p>
-                        </div>
-                        <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
-                            <Package className="w-6 h-6 text-blue-600" />
-                        </div>
-                    </div>
-                </Card>
-
-                <Card className="p-4">
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">Stock Bajo</p>
-                            <p className="text-2xl font-bold text-orange-600">
-                                {stats.stock_bajo}
-                            </p>
-                        </div>
-                        <div className="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center">
-                            <TrendingDown className="w-6 h-6 text-orange-600" />
-                        </div>
-                    </div>
-                </Card>
-
-                <Card className="p-4">
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">Agotados</p>
-                            <p className="text-2xl font-bold text-red-600">
-                                {stats.agotados}
-                            </p>
-                        </div>
-                        <div className="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-lg flex items-center justify-center">
-                            <AlertCircle className="w-6 h-6 text-red-600" />
-                        </div>
-                    </div>
-                </Card>
-
-                <Card className="p-4">
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <p className="text-sm text-gray-600 dark:text-gray-400">Valor Total</p>
-                            <p className="text-2xl font-bold text-green-600">
-                                {formatCurrency(stats.valor_total)}
-                            </p>
-                        </div>
-                        <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
-                            <TrendingUp className="w-6 h-6 text-green-600" />
-                        </div>
-                    </div>
-                </Card>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <StatCard icon={Package} tone="primary" label="Productos" value={stats.total_productos} />
+                <StatCard icon={TrendingDown} tone="orange" label="Stock Bajo" value={stats.stock_bajo} />
+                <StatCard icon={AlertCircle} tone="red" label="Agotados" value={stats.agotados} />
+                <StatCard icon={TrendingUp} tone="green" label="Valor Total" value={formatCurrency(stats.valor_total)} />
             </div>
 
             {/* Pestañas */}
@@ -277,7 +222,7 @@ const Inventario = () => {
                         onClick={() => setVista('resumen')}
                         className={`flex-1 px-4 py-2 rounded-lg font-medium transition-colors ${vista === 'resumen'
                                 ? 'bg-primary-600 text-white'
-                                : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-dark-hover'
+                                : 'text-gray-600 dark:text-gray-400 hover:bg-primary-100 dark:hover:bg-dark-hover'
                             }`}
                     >
                         <Package className="inline-block w-4 h-4 mr-2" />
@@ -287,7 +232,7 @@ const Inventario = () => {
                         onClick={() => setVista('lotes')}
                         className={`flex-1 px-4 py-2 rounded-lg font-medium transition-colors ${vista === 'lotes'
                                 ? 'bg-primary-600 text-white'
-                                : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-dark-hover'
+                                : 'text-gray-600 dark:text-gray-400 hover:bg-primary-100 dark:hover:bg-dark-hover'
                             }`}
                     >
                         <History className="inline-block w-4 h-4 mr-2" />
@@ -297,7 +242,7 @@ const Inventario = () => {
                         onClick={() => setVista('alertas')}
                         className={`flex-1 px-4 py-2 rounded-lg font-medium transition-colors ${vista === 'alertas'
                                 ? 'bg-primary-600 text-white'
-                                : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-dark-hover'
+                                : 'text-gray-600 dark:text-gray-400 hover:bg-primary-100 dark:hover:bg-dark-hover'
                             }`}
                     >
                         <AlertTriangle className="inline-block w-4 h-4 mr-2" />
@@ -433,10 +378,10 @@ const VistaResumen = ({ resumen, loading }) => {
     }
 
     return (
-        <Card>
+        <Card className="overflow-hidden">
             <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                    <thead className="bg-gray-50 dark:bg-dark-hover">
+                    <thead className="table-head">
                         <tr>
                             <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">
                                 Producto
@@ -463,7 +408,7 @@ const VistaResumen = ({ resumen, loading }) => {
                     </thead>
                     <tbody className="bg-white dark:bg-dark-card divide-y divide-gray-200 dark:divide-gray-700">
                         {resumen.map((producto) => (
-                            <tr key={producto.id} className="hover:bg-gray-50 dark:hover:bg-dark-hover">
+                            <tr key={producto.id} className="hover:bg-primary-50 dark:hover:bg-dark-hover">
                                 <td className="px-6 py-4 whitespace-nowrap">
                                     <div>
                                         <div className="font-medium text-gray-900 dark:text-white">

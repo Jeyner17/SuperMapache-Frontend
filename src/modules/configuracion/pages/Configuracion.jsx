@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Building2, Palette, Pencil, RotateCcw } from 'lucide-react';
+import { Building2, Palette, Pencil, RotateCcw, Settings } from 'lucide-react';
 import Card from '../../../shared/components/UI/Card';
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import Button from '../../../shared/components/UI/Button';
 import { useConfiguracion } from '../../../shared/hooks/useConfiguracion';
 import { useNotification } from '../../../shared/hooks/useNotification';
@@ -72,18 +73,15 @@ const Configuracion = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-        <div>
-          <p className="flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-primary-600 dark:text-primary-400">
-            <span className="w-4 h-0.5 bg-primary-600 dark:bg-primary-400" />
-            Administración · Configuración
-          </p>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white mt-1">Configuración del sistema</h1>
-        </div>
-        <Button icon={<Pencil size={16} />} onClick={() => setEditando(true)}>
+      <PageHeader
+        icon={Settings}
+        title="Configuración del sistema"
+        subtitle="Datos del negocio, logo y colores del sistema"
+      >
+        <Button variant="banner" icon={<Pencil size={16} />} onClick={() => setEditando(true)}>
           Editar configuración
         </Button>
-      </div>
+      </PageHeader>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         <Seccion icono={<Building2 size={18} className="text-primary-600 dark:text-primary-400" />} titulo="Datos de la empresa">

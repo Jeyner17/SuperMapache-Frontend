@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import StatCard from '../../../shared/components/UI/StatCard';
 import Card from '../../../shared/components/UI/Card';
 import reporteService from '../services/reporte.service';
 import { formatCurrency, formatDate } from '../../../shared/utils/formatters';
@@ -39,10 +40,10 @@ const TabCreditos = () => {
 
   const kpis = resumen
     ? [
-        { label: 'Total Créditos Activos', value: Number(resumen.total_creditos), color: 'text-gray-800 dark:text-white' },
-        { label: 'Monto Total Otorgado', value: formatCurrency(resumen.monto_total), color: 'text-indigo-600' },
-        { label: 'Saldo Pendiente', value: formatCurrency(resumen.monto_pendiente), color: 'text-orange-600' },
-        { label: 'Créditos Vencidos', value: Number(resumen.creditos_vencidos), color: 'text-red-600' },
+        { label: 'Total Créditos Activos', value: Number(resumen.total_creditos), tone: 'secondary' },
+        { label: 'Monto Total Otorgado', value: formatCurrency(resumen.monto_total), tone: 'primary' },
+        { label: 'Saldo Pendiente', value: formatCurrency(resumen.monto_pendiente), tone: 'orange' },
+        { label: 'Créditos Vencidos', value: Number(resumen.creditos_vencidos), tone: 'red' },
       ]
     : [];
 
@@ -50,12 +51,7 @@ const TabCreditos = () => {
     <div className="space-y-6">
       {/* KPIs */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {kpis.map((k, i) => (
-          <Card key={i} className="p-5 text-center">
-            <p className="text-xs text-gray-500 mb-2">{k.label}</p>
-            <p className={`text-xl font-bold ${k.color}`}>{k.value}</p>
-          </Card>
-        ))}
+        {kpis.map((k) => <StatCard key={k.label} {...k} />)}
       </div>
 
       {/* Tabla de clientes con saldo pendiente */}
@@ -69,14 +65,14 @@ const TabCreditos = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="border-b border-gray-100 dark:border-gray-700">
-                  <th className="text-left pb-2 text-gray-400 font-medium">Cliente</th>
-                  <th className="text-left pb-2 text-gray-400 font-medium">Cédula</th>
-                  <th className="text-left pb-2 text-gray-400 font-medium">Teléfono</th>
-                  <th className="text-right pb-2 text-gray-400 font-medium">Créditos</th>
-                  <th className="text-right pb-2 text-gray-400 font-medium">Total Otorgado</th>
-                  <th className="text-right pb-2 text-gray-400 font-medium">Saldo Pendiente</th>
-                  <th className="text-right pb-2 text-gray-400 font-medium">Próx. Vencimiento</th>
+                <tr className="border-b-2 border-primary-200 dark:border-gray-700">
+                  <th className="text-left pb-2 text-primary-700 dark:text-primary-300 font-semibold">Cliente</th>
+                  <th className="text-left pb-2 text-primary-700 dark:text-primary-300 font-semibold">Cédula</th>
+                  <th className="text-left pb-2 text-primary-700 dark:text-primary-300 font-semibold">Teléfono</th>
+                  <th className="text-right pb-2 text-primary-700 dark:text-primary-300 font-semibold">Créditos</th>
+                  <th className="text-right pb-2 text-primary-700 dark:text-primary-300 font-semibold">Total Otorgado</th>
+                  <th className="text-right pb-2 text-primary-700 dark:text-primary-300 font-semibold">Saldo Pendiente</th>
+                  <th className="text-right pb-2 text-primary-700 dark:text-primary-300 font-semibold">Próx. Vencimiento</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50 dark:divide-gray-800">

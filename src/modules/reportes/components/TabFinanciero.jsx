@@ -9,7 +9,7 @@ import { formatCurrency } from '../../../shared/utils/formatters';
 
 const Spinner = () => (
   <div className="h-64 flex items-center justify-center">
-    <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+    <div className="w-8 h-8 border-4 border-primary-500 border-t-transparent rounded-full animate-spin" />
   </div>
 );
 
@@ -66,13 +66,13 @@ const TabFinanciero = ({ desde, hasta, onExportar, exporting }) => {
                 <p className="text-xs text-gray-500 mb-1">Total Gastos</p>
                 <p className="text-lg font-bold text-red-600">{formatCurrency(totalGastos)}</p>
               </div>
-              <div className={`text-center p-4 rounded-xl ${ganancia >= 0 ? 'bg-indigo-50 dark:bg-indigo-900/20' : 'bg-orange-50 dark:bg-orange-900/20'}`}>
+              <div className={`text-center p-4 rounded-xl ${ganancia >= 0 ? 'bg-primary-50 dark:bg-primary-900/20' : 'bg-orange-50 dark:bg-orange-900/20'}`}>
                 <p className="text-xs text-gray-500 mb-1">Ganancia Neta</p>
                 <div className="flex items-center justify-center gap-1">
                   {ganancia >= 0
-                    ? <ArrowUpRight className="w-4 h-4 text-indigo-600" />
+                    ? <ArrowUpRight className="w-4 h-4 text-primary-600" />
                     : <ArrowDownRight className="w-4 h-4 text-orange-600" />}
-                  <p className={`text-lg font-bold ${ganancia >= 0 ? 'text-indigo-600' : 'text-orange-600'}`}>
+                  <p className={`text-lg font-bold ${ganancia >= 0 ? 'text-primary-600' : 'text-orange-600'}`}>
                     {formatCurrency(Math.abs(ganancia))}
                   </p>
                 </div>

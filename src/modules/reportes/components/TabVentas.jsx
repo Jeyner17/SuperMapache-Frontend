@@ -16,7 +16,7 @@ const OTROS_COLORES = ['#10b981', '#f59e0b', '#ef4444', '#3b82f6', '#8b5cf6', '#
 
 const Spinner = () => (
   <div className="h-52 flex items-center justify-center">
-    <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+    <div className="w-8 h-8 border-4 border-primary-500 border-t-transparent rounded-full animate-spin" />
   </div>
 );
 
@@ -89,7 +89,7 @@ const TabVentas = ({ desde, hasta, agrupacion, onExportar, exporting }) => {
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Top 10 Productos</h2>
             {isAdmin && (
-              <button onClick={() => onExportar('productos')} className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+              <button onClick={() => onExportar('productos')} className="text-xs text-primary-600 dark:text-primary-400 hover:underline flex items-center gap-1">
                 <Download className="w-3 h-3" /> Excel
               </button>
             )}

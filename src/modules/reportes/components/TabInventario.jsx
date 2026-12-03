@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Download } from 'lucide-react';
+import StatCard from '../../../shared/components/UI/StatCard';
 import Card from '../../../shared/components/UI/Card';
 import { useAuth } from '../../../shared/hooks/useAuth';
 import reporteService from '../services/reporte.service';
@@ -46,20 +47,9 @@ const TabInventario = ({ onExportar, exporting }) => {
       {/* KPIs de valor */}
       {!loading && valorInventario && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Card className="p-5 text-center">
-            <p className="text-xs text-gray-500 mb-2">Valor Venta Inventario</p>
-            <p className="text-2xl font-bold text-indigo-600">{formatCurrency(valorInventario.valorVenta)}</p>
-          </Card>
-          <Card className="p-5 text-center">
-            <p className="text-xs text-gray-500 mb-2">Valor Costo Inventario</p>
-            <p className="text-2xl font-bold text-gray-800 dark:text-white">{formatCurrency(valorInventario.valorCosto)}</p>
-          </Card>
-          <Card className="p-5 text-center">
-            <p className="text-xs text-gray-500 mb-2">Unidades en Stock</p>
-            <p className="text-2xl font-bold text-gray-800 dark:text-white">
-              {Number(valorInventario.cantidadTotal).toLocaleString()}
-            </p>
-          </Card>
+          <StatCard tone="primary" label="Valor Venta Inventario" value={formatCurrency(valorInventario.valorVenta)} />
+          <StatCard tone="secondary" label="Valor Costo Inventario" value={formatCurrency(valorInventario.valorCosto)} />
+          <StatCard tone="blue" label="Unidades en Stock" value={Number(valorInventario.cantidadTotal).toLocaleString()} />
         </div>
       )}
       {loading && (
@@ -76,7 +66,7 @@ const TabInventario = ({ onExportar, exporting }) => {
               Stock Bajo ({stockBajo.length})
             </h2>
             {isAdmin && (
-              <button onClick={() => onExportar('stock_bajo')} className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+              <button onClick={() => onExportar('stock_bajo')} className="text-xs text-primary-600 dark:text-primary-400 hover:underline flex items-center gap-1">
                 <Download className="w-3 h-3" /> Excel
               </button>
             )}
@@ -87,10 +77,10 @@ const TabInventario = ({ onExportar, exporting }) => {
             <div className="overflow-x-auto max-h-72 overflow-y-auto">
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="border-b border-gray-100 dark:border-gray-700">
-                    <th className="text-left pb-2 text-gray-400 font-medium">Producto</th>
-                    <th className="text-right pb-2 text-gray-400 font-medium">Stock</th>
-                    <th className="text-right pb-2 text-gray-400 font-medium">Mínimo</th>
+                  <tr className="border-b-2 border-primary-200 dark:border-gray-700">
+                    <th className="text-left pb-2 text-primary-700 dark:text-primary-300 font-semibold">Producto</th>
+                    <th className="text-right pb-2 text-primary-700 dark:text-primary-300 font-semibold">Stock</th>
+                    <th className="text-right pb-2 text-primary-700 dark:text-primary-300 font-semibold">Mínimo</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-50 dark:divide-gray-800">
@@ -114,7 +104,7 @@ const TabInventario = ({ onExportar, exporting }) => {
               Por Vencer — 30 días ({porVencer.length})
             </h2>
             {isAdmin && (
-              <button onClick={() => onExportar('por_vencer')} className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+              <button onClick={() => onExportar('por_vencer')} className="text-xs text-primary-600 dark:text-primary-400 hover:underline flex items-center gap-1">
                 <Download className="w-3 h-3" /> Excel
               </button>
             )}
@@ -125,11 +115,11 @@ const TabInventario = ({ onExportar, exporting }) => {
             <div className="overflow-x-auto max-h-72 overflow-y-auto">
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="border-b border-gray-100 dark:border-gray-700">
-                    <th className="text-left pb-2 text-gray-400 font-medium">Producto</th>
-                    <th className="text-right pb-2 text-gray-400 font-medium">Cant.</th>
-                    <th className="text-right pb-2 text-gray-400 font-medium">Vence</th>
-                    <th className="text-right pb-2 text-gray-400 font-medium">Días</th>
+                  <tr className="border-b-2 border-primary-200 dark:border-gray-700">
+                    <th className="text-left pb-2 text-primary-700 dark:text-primary-300 font-semibold">Producto</th>
+                    <th className="text-right pb-2 text-primary-700 dark:text-primary-300 font-semibold">Cant.</th>
+                    <th className="text-right pb-2 text-primary-700 dark:text-primary-300 font-semibold">Vence</th>
+                    <th className="text-right pb-2 text-primary-700 dark:text-primary-300 font-semibold">Días</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-50 dark:divide-gray-800">

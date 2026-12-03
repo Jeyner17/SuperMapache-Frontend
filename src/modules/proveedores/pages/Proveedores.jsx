@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { useNotification } from '../../../shared/hooks/useNotification';
 import proveedorService from '../services/proveedor.service';
 import Button from '../../../shared/components/UI/Button';
+import StatCard from '../../../shared/components/UI/StatCard';
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import Card from '../../../shared/components/UI/Card';
 import Modal from '../../../shared/components/UI/Modal';
 import Badge from '../../../shared/components/UI/Badge';
@@ -19,7 +21,8 @@ import {
   Package,
   Star,
   AlertTriangle,
-  Building2
+  Building2,
+  Truck
 } from 'lucide-react';
 import FormularioProveedor from '../components/FormularioProveedor';
 import DetallesProveedor from '../components/DetallesProveedor';
@@ -122,81 +125,30 @@ const [searchTerm, setSearchTerm] = useState('');
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
-            Proveedores
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Gestiona tus proveedores y contactos comerciales
-          </p>
-        </div>
-
-        <Button onClick={handleCreate} size="lg">
+      <PageHeader
+        icon={Truck}
+        title="Proveedores"
+        subtitle="Gestiona tus proveedores y contactos comerciales"
+      >
+        <Button variant="banner" onClick={handleCreate}>
           <Plus size={20} />
           Nuevo Proveedor
         </Button>
-      </div>
+      </PageHeader>
 
       {/* Estadísticas rápidas */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Total Proveedores</p>
-              <p className="text-2xl font-bold text-gray-800 dark:text-white">
-                {proveedores.length}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
-              <Package className="w-6 h-6 text-blue-600" />
-            </div>
-          </div>
-        </Card>
-
-        <Card className="p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Activos</p>
-              <p className="text-2xl font-bold text-green-600">
-                {proveedores.filter(p => p.activo).length}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
-              <TrendingUp className="w-6 h-6 text-green-600" />
-            </div>
-          </div>
-        </Card>
-
-        <Card className="p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Con Crédito</p>
-              <p className="text-2xl font-bold text-orange-600">
-                {proveedores.filter(p => p.dias_credito > 0).length}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center">
-              <DollarSign className="w-6 h-6 text-orange-600" />
-            </div>
-          </div>
-        </Card>
-
-        <Card className="p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Calificación Prom.</p>
-              <p className="text-2xl font-bold text-yellow-600">
-                {proveedores.length > 0
-                  ? (proveedores.reduce((sum, p) => sum + parseFloat(p.calificacion || 0), 0) / proveedores.length).toFixed(1)
-                  : '0.0'}
-              </p>
-            </div>
-            <div className="w-12 h-12 bg-yellow-100 dark:bg-yellow-900/30 rounded-lg flex items-center justify-center">
-              <Star className="w-6 h-6 text-yellow-600" />
-            </div>
-          </div>
-        </Card>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <StatCard icon={Package} tone="primary" label="Total Proveedores" value={proveedores.length} />
+        <StatCard icon={TrendingUp} tone="green" label="Activos" value={proveedores.filter(p => p.activo).length} />
+        <StatCard icon={DollarSign} tone="orange" label="Con Crédito" value={proveedores.filter(p => p.dias_credito > 0).length} />
+        <StatCard
+          icon={Star}
+          tone="yellow"
+          label="Calificación Prom."
+          value={proveedores.length > 0
+            ? (proveedores.reduce((sum, p) => sum + parseFloat(p.calificacion || 0), 0) / proveedores.length).toFixed(1)
+            : '0.0'}
+        />
       </div>
 
       {/* Filtros */}
@@ -330,7 +282,7 @@ const [searchTerm, setSearchTerm] = useState('');
             <button
               onClick={handleDeleteCancel}
               disabled={deleting}
-              className="flex-1 px-4 py-2.5 rounded-lg border border-gray-300 dark:border-dark-border text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-dark-hover transition-colors disabled:opacity-50"
+              className="flex-1 px-4 py-2.5 rounded-lg border border-gray-300 dark:border-dark-border text-gray-700 dark:text-gray-300 font-medium hover:bg-primary-50 dark:hover:bg-dark-hover transition-colors disabled:opacity-50"
             >
               Cancelar
             </button>
@@ -445,7 +397,7 @@ const ProveedorCard = ({ proveedor, onEdit, onDelete, onView }) => {
       <div className="flex gap-2">
         <button
           onClick={() => onView(proveedor)}
-          className="flex-1 py-2 px-3 bg-blue-100 hover:bg-blue-200 dark:bg-blue-900/30 dark:hover:bg-blue-900/50 rounded-lg transition-colors flex items-center justify-center gap-2 text-blue-700 dark:text-blue-400"
+          className="flex-1 py-2 px-3 bg-primary-100 hover:bg-primary-200 dark:bg-primary-900/30 dark:hover:bg-primary-900/50 rounded-lg transition-colors flex items-center justify-center gap-2 text-primary-700 dark:text-primary-300"
         >
           <Eye size={16} />
           <span className="text-sm">Ver</span>

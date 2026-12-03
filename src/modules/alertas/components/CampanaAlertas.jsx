@@ -12,7 +12,8 @@ const prioridadConfig = {
 
 const POLL_INTERVAL_MS = 60_000; // re-fetch every minute
 
-const CampanaAlertas = () => {
+/** `enMenu`: la campana está al pie del menú lateral, así que la lista se abre hacia arriba y sobre el contenido. */
+const CampanaAlertas = ({ enMenu = false }) => {
   const [open, setOpen]         = useState(false);
   const [alertas, setAlertas]   = useState([]);
   const [total, setTotal]       = useState(0);
@@ -74,9 +75,9 @@ const CampanaAlertas = () => {
     <div ref={dropdownRef} className="relative">
       {/* Botón campana */}
       <button onClick={() => setOpen(v => !v)}
-        className="relative p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-hover transition-colors"
+        className="relative p-2 rounded-lg hover:bg-primary-200 dark:hover:bg-dark-hover transition-colors"
         title="Alertas">
-        <Bell size={20} className="text-gray-600 dark:text-gray-400" />
+        <Bell size={20} className="text-primary-700 dark:text-primary-300" />
         {total > 0 && (
           <span className="absolute top-1 right-1 min-w-[16px] h-4 px-0.5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">
             {total > 99 ? '99+' : total}
@@ -86,7 +87,7 @@ const CampanaAlertas = () => {
 
       {/* Dropdown */}
       {open && (
-        <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-xl shadow-xl z-50">
+        <div className={`${enMenu ? 'fixed left-4 bottom-16' : 'absolute right-0 mt-2'} w-80 bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border rounded-xl shadow-xl z-50`}>
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-dark-border">
             <div className="flex items-center gap-2">
@@ -117,7 +118,7 @@ const CampanaAlertas = () => {
                 const cfg = prioridadConfig[a.prioridad] || prioridadConfig.media;
                 return (
                   <button key={a.id} onClick={() => handleClickAlerta(a)}
-                    className={`w-full text-left px-4 py-3 flex gap-3 hover:bg-gray-50 dark:hover:bg-dark-hover border-b border-gray-50 dark:border-dark-border last:border-0 ${!a.leida ? cfg.bg : ''}`}>
+                    className={`w-full text-left px-4 py-3 flex gap-3 hover:bg-primary-50 dark:hover:bg-dark-hover border-b border-gray-50 dark:border-dark-border last:border-0 ${!a.leida ? cfg.bg : ''}`}>
                     <span className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${!a.leida ? cfg.dot : 'bg-gray-300 dark:bg-gray-600'}`} />
                     <div className="flex-1 min-w-0">
                       <p className={`text-sm font-medium truncate ${!a.leida ? 'text-gray-900 dark:text-white' : 'text-gray-600 dark:text-gray-400'}`}>
@@ -133,7 +134,7 @@ const CampanaAlertas = () => {
 
           {/* Footer */}
           <button onClick={handleVerTodas}
-            className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm text-primary-600 hover:bg-gray-50 dark:hover:bg-dark-hover border-t border-gray-100 dark:border-dark-border transition-colors">
+            className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm text-primary-600 hover:bg-primary-50 dark:hover:bg-dark-hover border-t border-gray-100 dark:border-dark-border transition-colors">
             <ExternalLink size={13} /> Ver todas las alertas
           </button>
         </div>

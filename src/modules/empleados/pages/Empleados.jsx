@@ -1,13 +1,15 @@
 import { useState, useEffect, useRef } from 'react';
 import {
   Plus, Search, Edit, Trash2, KeyRound, Users,
-  UserCheck, UserPlus, Briefcase, Mail, Phone, ShieldCheck, AlertTriangle,
+  UserCheck, UserPlus, Mail, Phone, ShieldCheck, AlertTriangle,
   CreditCard, Calendar, Building2, User
 } from 'lucide-react';
 import { useNotification } from '../../../shared/hooks/useNotification';
 import { useAuth } from '../../../shared/hooks/useAuth';
 import empleadoService from '../services/empleado.service';
 import Button from '../../../shared/components/UI/Button';
+import StatCard from '../../../shared/components/UI/StatCard';
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import Card from '../../../shared/components/UI/Card';
 import Modal from '../../../shared/components/UI/Modal';
 import Badge from '../../../shared/components/UI/Badge';
@@ -312,38 +314,24 @@ const Empleados = () => {
     <div className="space-y-6 animate-fade-in">
 
       {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-800 dark:text-white">Empleados</h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Gestión de personal y accesos al sistema
-          </p>
-        </div>
+      <PageHeader
+        icon={Users}
+        title="Empleados"
+        subtitle="Gestión de personal y accesos al sistema"
+      >
         {canManage && (
-          <Button onClick={() => setFormModal({ open: true, mode: 'create', data: null })} size="lg">
+          <Button variant="banner" onClick={() => setFormModal({ open: true, mode: 'create', data: null })}>
             <Plus size={20} /> Nuevo Empleado
           </Button>
         )}
-      </div>
+      </PageHeader>
 
       {/* ── Stats ──────────────────────────────────────────────────────────── */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        <Card className="p-4 col-span-1">
-          <p className="text-xs text-gray-500 dark:text-gray-400">Total</p>
-          <p className="text-2xl font-bold text-gray-800 dark:text-white">{empleados.length}</p>
-          <Users size={18} className="text-blue-500 mt-1" />
-        </Card>
-        <Card className="p-4 col-span-1">
-          <p className="text-xs text-gray-500 dark:text-gray-400">Activos</p>
-          <p className="text-2xl font-bold text-green-600">{totalActivos}</p>
-          <UserCheck size={18} className="text-green-500 mt-1" />
-        </Card>
+        <StatCard icon={Users} tone="primary" label="Total" value={empleados.length} />
+        <StatCard icon={UserCheck} tone="green" label="Activos" value={totalActivos} />
         {porDpto.map(d => (
-          <Card key={d.label} className="p-4 col-span-1">
-            <p className="text-xs text-gray-500 dark:text-gray-400">{d.label}</p>
-            <p className="text-2xl font-bold text-gray-800 dark:text-white">{d.count}</p>
-            <Briefcase size={18} className="text-gray-400 mt-1" />
-          </Card>
+          <StatCard key={d.label} tone="secondary" label={d.label} value={d.count} />
         ))}
       </div>
 
@@ -495,7 +483,7 @@ const Empleados = () => {
             <button
               onClick={() => setDeleteModal({ open: false, empleado: null, loading: false })}
               disabled={deleteModal.loading}
-              className="flex-1 px-4 py-2.5 rounded-lg border border-gray-300 dark:border-dark-border text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-dark-hover transition-colors disabled:opacity-50"
+              className="flex-1 px-4 py-2.5 rounded-lg border border-gray-300 dark:border-dark-border text-gray-700 dark:text-gray-300 font-medium hover:bg-primary-50 dark:hover:bg-dark-hover transition-colors disabled:opacity-50"
             >
               Cancelar
             </button>

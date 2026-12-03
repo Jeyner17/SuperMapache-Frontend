@@ -15,7 +15,7 @@ const TopProductosChart = ({ datos, loading }) => {
     </h2>
     {loading ? (
       <div className="h-52 flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-primary-500 border-t-transparent rounded-full animate-spin" />
       </div>
     ) : datos.length === 0 ? (
       <div className="h-52 flex items-center justify-center text-sm text-gray-400">Sin ventas hoy</div>

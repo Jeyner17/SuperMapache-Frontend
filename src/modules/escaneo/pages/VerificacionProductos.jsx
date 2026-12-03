@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useAuth } from '../../../shared/hooks/useAuth';
 import BarcodeScanner from '../components/BarcodeScanner';
 import Card from '../../../shared/components/UI/Card';
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import Badge from '../../../shared/components/UI/Badge';
 import Button from '../../../shared/components/UI/Button';
 import { 
@@ -11,7 +12,8 @@ import {
   AlertTriangle,
   CheckCircle,
   Tag,
-  Layers
+  Layers,
+  Scan
 } from 'lucide-react';
 import { formatCurrency } from '../../../shared/utils/formatters';
 import { STORAGE_URL } from '../../../shared/utils/constants';
@@ -69,14 +71,11 @@ const VerificacionProductos = () => {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
-          Verificación de Productos
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400 mt-1">
-          Escanea productos para verificar precio y disponibilidad
-        </p>
-      </div>
+      <PageHeader
+        icon={Scan}
+        title="Verificación de Productos"
+        subtitle="Escanea productos para verificar precio y disponibilidad"
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Escáner */}

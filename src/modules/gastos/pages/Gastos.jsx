@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Card from '../../../shared/components/UI/Card';
+import StatCard from '../../../shared/components/UI/StatCard';
+import PageHeader from '../../../shared/components/UI/PageHeader';
 import Button from '../../../shared/components/UI/Button';
 import Modal from '../../../shared/components/UI/Modal';
 import Badge from '../../../shared/components/UI/Badge';
@@ -12,7 +14,7 @@ import { loadLogoForPdf, drawPdfLogo } from '../../../shared/utils/branding';
 import gastoService from '../services/gasto.service';
 import cajaService from '../../caja/services/caja.service';
 import { formatCurrency, formatDate } from '../../../shared/utils/formatters';
-import { Plus, Search, Edit2, Trash2, TrendingDown, Calendar, Tag, CreditCard, Download, Wallet, FileText, X } from 'lucide-react';
+import { Plus, Search, Edit2, Trash2, TrendingDown, Calendar, Tag, CreditCard, Download, Wallet, FileText, X, Receipt } from 'lucide-react';
 
 const LIMIT = 15;
 
@@ -277,48 +279,35 @@ const Gastos = () => {
   const hayFiltroFecha = fechaDesde || fechaHasta;
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="space-y-6">
 
       {/* Encabezado */}
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Gastos Operativos</h1>
-          <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Registro de egresos del negocio</p>
-        </div>
-        <div className="flex gap-2 flex-wrap">
-          <Button variant="secondary" onClick={exportarXLS} loading={exportandoXLS} icon={<Download size={15} />}>
-            Excel
-          </Button>
-          <Button variant="secondary" onClick={exportarPDF} loading={exportandoPDF} icon={<FileText size={15} />}>
-            PDF
-          </Button>
-          {puedeEditar && (
-            <Button onClick={abrirCrear} icon={<Plus size={18} />}>Nuevo Gasto</Button>
-          )}
-        </div>
-      </div>
+      <PageHeader
+        icon={Receipt}
+        title="Gastos Operativos"
+        subtitle="Registro de egresos del negocio"
+      >
+        <Button variant="bannerOutline" onClick={exportarXLS} loading={exportandoXLS} icon={<Download size={15} />}>
+          Excel
+        </Button>
+        <Button variant="bannerOutline" onClick={exportarPDF} loading={exportandoPDF} icon={<FileText size={15} />}>
+          PDF
+        </Button>
+        {puedeEditar && (
+          <Button variant="banner" onClick={abrirCrear} icon={<Plus size={18} />}>Nuevo Gasto</Button>
+        )}
+      </PageHeader>
 
       {/* Tarjetas resumen */}
       {resumen && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <Card className="p-4 text-center">
-            <TrendingDown className="mx-auto mb-2 text-red-500" size={24} />
-            <p className="text-xs text-gray-500 dark:text-gray-400">Total este mes</p>
-            <p className="text-xl font-bold text-red-600">{formatCurrency(resumen.totalMes)}</p>
-          </Card>
-          <Card className="p-4 text-center">
-            <Tag className="mx-auto mb-2 text-blue-500" size={24} />
-            <p className="text-xs text-gray-500 dark:text-gray-400">Registros este mes</p>
-            <p className="text-xl font-bold text-gray-900 dark:text-white">{resumen.cantidad}</p>
-          </Card>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <StatCard icon={TrendingDown} tone="red" label="Total este mes" value={formatCurrency(resumen.totalMes)} />
+          <StatCard icon={Receipt} tone="primary" label="Registros este mes" value={resumen.cantidad} />
           {Object.entries(resumen.porCategoria || {})
             .sort((a, b) => b[1] - a[1])
             .slice(0, 2)
             .map(([cat, monto]) => (
-              <Card key={cat} className="p-4 text-center">
-                <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">{CATEGORIAS_LABEL[cat] || cat}</p>
-                <p className="text-lg font-bold text-gray-900 dark:text-white">{formatCurrency(monto)}</p>
-              </Card>
+              <StatCard key={cat} icon={Tag} tone="secondary" label={CATEGORIAS_LABEL[cat] || cat} value={formatCurrency(monto)} />
             ))}
         </div>
       )}
@@ -396,7 +385,7 @@ const Gastos = () => {
         ) : (
           <>
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 dark:bg-dark-hover border-b border-gray-200 dark:border-dark-border">
+              <thead className="table-head">
                 <tr>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">N°</th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Fecha</th>
@@ -409,7 +398,7 @@ const Gastos = () => {
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-dark-border">
                 {gastos.map(g => (
-                  <tr key={g.id} className="hover:bg-gray-50 dark:hover:bg-dark-hover">
+                  <tr key={g.id} className="hover:bg-primary-50 dark:hover:bg-dark-hover">
                     <td className="px-4 py-3 font-mono text-xs text-gray-500">{g.numeroGasto}</td>
                     <td className="px-4 py-3 text-gray-700 dark:text-gray-300">
                       <div className="flex items-center gap-1.5">
